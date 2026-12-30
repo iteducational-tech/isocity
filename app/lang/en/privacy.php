@@ -1,0 +1,28 @@
+<?php
+// en: privacy
+return [
+    'privacy.page_title' => 'Privacy Policy — ISO CITY',
+    'privacy.meta_description' => 'How ISO CITY handles the information you send through the forms on this website: what we collect, why we use it, where it is kept, cookies and your choices.',
+    'privacy.title' => 'Privacy <em>Policy</em>',
+    'privacy.intro' => 'This page explains what information this website collects, why we use it and what choices you have. The site is operated by ISO CITY, based in Al-Fuheis, Balqa, Jordan.',
+    'privacy.s1_title' => 'What we collect',
+    'privacy.s1_text' => 'We collect the information you enter when you send one of the four forms on this site:',
+    'privacy.s1_list' => '<ul><li><strong>Contact form:</strong> full name, email, phone (optional), subject and message.</li><li><strong>General inquiry form:</strong> full name, organization (optional), email, phone (optional), subject and message.</li><li><strong>Consultation form:</strong> full name, job title (optional), organization, organization type (optional), country, email, phone (optional), sector of interest, partnership model (optional), estimated project scale (optional), preferred timeline (optional) and project description.</li><li><strong>Product request form (on each product page):</strong> full name, organization (optional), email, phone (optional), requested quantity, request details and the product the request is about.</li></ul>',
+    'privacy.s1_extra' => 'With each submission we also store the date and time, the language of the page (Arabic or English) and a handling status.',
+    'privacy.s2_title' => 'Why we use it',
+    'privacy.s2_text' => 'We use this information to answer your request, to prepare a quotation or proposal and to follow up on it. We do not sell your data, and we do not use it for advertising.',
+    'privacy.s3_title' => 'Where it is kept and who can see it',
+    'privacy.s3_text' => 'Your information is stored in the website\'s own database. Access is limited to authorized ISO CITY staff, through a password-protected administration panel.',
+    'privacy.s4_title' => 'Cookies',
+    'privacy.s4_text' => 'This site sets a single first-party cookie, <strong>isocity_lang</strong>. It remembers the language you chose and is kept for one year. The site itself sets no advertising or analytics cookies.',
+    'privacy.s5_title' => 'Services from other providers',
+    'privacy.s5_text' => 'Some resources on this site come from other providers. Fonts are loaded from Google Fonts, the Contact page embeds a Google Map, and the home page loads an animation library from the cdnjs content delivery network. These providers receive your IP address when the resource loads, and they apply their own privacy policies.',
+    'privacy.s6_title' => 'How long we keep it',
+    'privacy.s6_text' => 'We keep a request for as long as it takes to handle it and for the business relationship that follows. We delete it when you ask us to.',
+    'privacy.s7_title' => 'Your choices',
+    'privacy.s7_text' => 'You can ask for a copy of your data, a correction or its deletion by writing to <a href="mailto:info@isocity.ai">info@isocity.ai</a>.',
+    'privacy.s8_title' => 'Changes to this page',
+    'privacy.s8_text' => 'We update this page when the site or its forms change. The date at the top of the page shows when it was last updated.',
+    'privacy.contact_title' => 'Contact',
+    'privacy.contact_text' => 'ISO CITY, Al-Fuheis, Balqa, Jordan<br>Email: info@isocity.ai<br>Phone: +962 79 800 8400',
+];

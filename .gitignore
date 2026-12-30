@@ -1,0 +1,18 @@
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+*.log
+node_modules/
+
+# third-party reference clone (GoogleChrome/modern-web-guidance), not part of the site
+isocity-v2/modern-web-guidance/
+
+# raw camera footage as delivered (hero.mp4 alone is 189 MB, over GitHub's
+# 100 MB limit); the site uses the web encodes in assets/videos
+content-archive/raw-videos-*/
+
+# unused files gathered on 2026-12-15 (old backups, raw photos and videos,
+# original logos, docs); not part of the site, kept out of git
+/ملفات غير مستخدمة/

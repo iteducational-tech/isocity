@@ -1,0 +1,26 @@
+<?php
+// en: capacity
+return [
+    'capacity.title' => 'Production capacity by line',
+    'capacity.sub' => 'Monthly capacity targets of the Al-Fuheis assembly line, by product category.',
+    'capacity.col_category' => 'Category',
+    'capacity.col_target' => 'Monthly capacity target',
+    'capacity.col_models' => 'Models',
+    'capacity.view_models' => 'View models &rarr;',
+    'capacity.cat_tablets' => 'Tablets',
+    'capacity.cat_screens' => 'Interactive Screens',
+    'capacity.cat_minipcs' => 'Mini PCs',
+    'capacity.cat_laptops' => 'Laptops',
+    'capacity.cat_aio' => 'All-in-One PCs',
+    'capacity.cat_monitors' => 'Monitors',
+    'capacity.cat_kits' => 'Education Kits',
+    'capacity.tablets_target' => '5,000 units per model',
+    'capacity.screens_target' => '1,500 units (75-inch) &middot; 1,000 units (86-inch)',
+    'capacity.minipcs_target' => '1,000 units per model',
+    'capacity.laptops_target' => '20,000 units per model',
+    'capacity.aio_target' => '100 units per configuration',
+    'capacity.monitors_target' => '1,000 units (24-inch) &middot; 1,000 units (27-inch) &middot; 500 units (32-inch curved)',
+    'capacity.kits_target' => '100 units per kit',
+    'capacity.note' => 'These targets describe the capacity of the line, not stock on hand. Delivery schedules are confirmed for each order.',
+    'capacity.more_configs' => 'Other configurations in the production catalog, such as a second 24-inch All-in-One build, are available on request.',
+];

@@ -1,0 +1,25 @@
+<?php
+// en: inquiry
+return [
+    'inquiry.page_title' => 'General Inquiry — ISO CITY',
+    'inquiry.track_1' => '<span class="gi-pill-dot"></span> Track 1',
+    'inquiry.general_inquiry' => 'General <em>Inquiry</em>',
+    'inquiry.have_a_question_about_our_products' => 'Have a question about our products, pricing, or availability? Send us a message and we\'ll respond within <strong style="color:#60a5fa;">1 business day</strong>.',
+    'inquiry.what_to_expect' => 'What to Expect',
+    'inquiry.response_within_1_business_day' => 'Response within 1 business day',
+    'inquiry.product_info_pricing_specs' => 'Product info, pricing &amp; specs',
+    'inquiry.no_commitment_required' => 'No commitment required',
+    'inquiry.fill_in_the_details_below_and' => 'Fill in the details below and our team will get back to you shortly.',
+    'inquiry.product_information' => 'Product Information',
+    'inquiry.pricing_availability' => 'Pricing &amp; Availability',
+    'inquiry.technical_specifications' => 'Technical Specifications',
+    'inquiry.tell_us_what_you_d_like' => 'Tell us what you\'d like to know...',
+    'inquiry.send_inquiry' => 'Send Inquiry',
+    'inquiry.meta_description' => 'Ask ISO CITY about products, pricing, availability or technical specifications. Our team replies within one business day.',
+    'inquiry.general_question' => 'General Question',
+    'inquiry.media_inquiry' => 'Media Inquiry',
+    'inquiry.confirmation_on_screen' => 'Instant on-screen confirmation with a reference number',
+    'inquiry.success_title' => 'Your message has been received',
+    'inquiry.success_text' => 'Our team will reply within one business day. Keep the reference for any follow-up.',
+    'inquiry.success_again' => 'Send another message',
+];

@@ -1,0 +1,28 @@
+<?php
+// en: product
+return [
+    'product.products' => 'Products',
+    'product.reference' => 'Reference:',
+    'product.request_this_product' => 'Request This Product',
+    'product.request_product' => 'Request Product',
+    'product.request' => 'Request',
+    'product.use_this_form_to_ask_for' => 'Use this form to ask for pricing, availability, deployment details, or a tailored quotation for this product. This is an inquiry flow only, not an online purchase.',
+    'product.share_the_quantity_and_use_case' => 'Share the quantity and use case so the team can prepare the right response.',
+    'product.request_school_enterprise_or_project_spe' => 'Request school, enterprise, or project-specific configuration details.',
+    'product.receive_follow_up_from_the_sales' => 'Receive follow-up from the sales or solutions team instead of a checkout flow.',
+    'product.product_request_form' => 'Product Request Form',
+    'product.tell_us_what_you_need_and' => 'Tell us what you need and we will contact you with the right next step.',
+    'product.your_request_for' => 'Your request for',
+    'product.has_been_received_our_team_will' => 'has been received. Our team will contact you shortly.',
+    'product.organization' => 'Organization',
+    'product.company_or_institution' => 'Company or institution',
+    'product.requested_quantity' => 'Requested Quantity',
+    'product.product_reference' => 'Product Reference',
+    'product.request_details' => 'Request Details *',
+    'product.tell_us_about_your_use_case' => 'Tell us about your use case, timeline, or any required configuration.',
+    'product.send_product_request' => 'Send Product Request',
+    'product.you_may_also_like' => 'You May Also Like',
+    'product.image_view' => 'View {n}',
+    'product.featured' => 'Featured',
+    'product.preliminary_note' => 'Preliminary specification sheet. The final configuration is confirmed in your quotation.',
+];

@@ -1,0 +1,5 @@
+[29-Dec-2026 06:55:27 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'category_id' cannot be null in /home/re7yqaovqn63/public_html/api/isocity.ai/admin/products/create.php:59
+Stack trace:
+#0 /home/re7yqaovqn63/public_html/api/isocity.ai/admin/products/create.php(59): PDOStatement->execute()
+#1 {main}
+  thrown in /home/re7yqaovqn63/public_html/api/isocity.ai/admin/products/create.php on line 59

@@ -1,0 +1,27 @@
+<?php
+// en: common
+return [
+    'common.err_full_name' => 'Full name is required.',
+    'common.err_email' => 'A valid email address is required.',
+    'common.err_message' => 'Please add your request details.',
+    'common.err_quantity' => 'Requested quantity must be a positive number.',
+    'common.qa' => 'QA',
+    'common.managed_by_mena_qual' => 'Managed by MENA QUAL',
+    'common.err_save' => 'We could not save your request right now. Please try again.',
+    'common.err_organization' => 'Organization name is required.',
+    'common.err_country' => 'Please select your country.',
+    'common.err_sector' => 'Please select a sector of interest.',
+    'common.err_details' => 'Please describe your project briefly.',
+    'common.err_subject' => 'Please select a subject.',
+    'common.err_message_text' => 'Please write your message.',
+    'common.err_phone' => 'Please enter a valid phone number.',
+    'common.err_resubmit' => 'Please review the form and send it again.',
+    'common.err_network' => 'Network error. Please try again.',
+    'common.err_generic' => 'Something went wrong. Please try again.',
+    'common.form_errors_title' => 'Please correct the following:',
+    'common.optional' => '(optional)',
+    'common.sending' => 'Sending…',
+    'common.reference' => 'Reference',
+    'common.consent_note' => 'By sending this form you agree that ISO CITY may contact you about your request. See our <a href="privacy.php">Privacy Policy</a>.',
+    'common.months' => 'January|February|March|April|May|June|July|August|September|October|November|December',
+];

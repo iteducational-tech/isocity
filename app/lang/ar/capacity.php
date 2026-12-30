@@ -1,0 +1,26 @@
+<?php
+// ar: capacity
+return [
+    'capacity.title' => 'الطاقة الإنتاجية لكل خط',
+    'capacity.sub' => 'أهداف الطاقة الإنتاجية الشهرية لخط التجميع في الفحيص، بحسب فئة المنتج.',
+    'capacity.col_category' => 'الفئة',
+    'capacity.col_target' => 'هدف الطاقة الشهرية',
+    'capacity.col_models' => 'الطرازات',
+    'capacity.view_models' => 'عرض الطرازات &larr;',
+    'capacity.cat_tablets' => 'الأجهزة اللوحية',
+    'capacity.cat_screens' => 'الشاشات التفاعلية',
+    'capacity.cat_minipcs' => 'الحواسيب المصغّرة',
+    'capacity.cat_laptops' => 'الحواسيب المحمولة',
+    'capacity.cat_aio' => 'حواسيب الكل في واحد',
+    'capacity.cat_monitors' => 'شاشات العرض',
+    'capacity.cat_kits' => 'الحقائب التعليمية',
+    'capacity.tablets_target' => '5,000 وحدة لكل طراز',
+    'capacity.screens_target' => '1,500 وحدة (75 بوصة) &middot; 1,000 وحدة (86 بوصة)',
+    'capacity.minipcs_target' => '1,000 وحدة لكل طراز',
+    'capacity.laptops_target' => '20,000 وحدة لكل طراز',
+    'capacity.aio_target' => '100 وحدة لكل تهيئة',
+    'capacity.monitors_target' => '1,000 وحدة (24 بوصة) &middot; 1,000 وحدة (27 بوصة) &middot; 500 وحدة (32 بوصة منحنية)',
+    'capacity.kits_target' => '100 وحدة لكل حقيبة',
+    'capacity.note' => 'تعبّر هذه الأهداف عن طاقة الخط لا عن المخزون المتوفر، وتُؤكَّد جداول التسليم لكل طلب على حدة.',
+    'capacity.more_configs' => 'تتوفر عند الطلب تهيئات أخرى ضمن كتالوج الإنتاج، مثل تهيئة ثانية لحاسوب الكل في واحد مقاس 24 بوصة.',
+];

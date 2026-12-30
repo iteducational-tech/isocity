@@ -1,0 +1,25 @@
+<?php
+// en: aio
+return [
+    'aio.specs_1_value' => 'A single body on the desk with the screen built in; keyboard and mouse included.',
+    'aio.specs_2_value' => 'Computer labs, libraries, reception and admin desks, shared learning stations.',
+    'aio.specs_3_label' => 'Connectivity',
+    'aio.specs_3_value' => 'WiFi 5, Bluetooth, Gigabit Ethernet with network start, two HDMI outputs, USB 3.2.',
+    'aio.specs_4_value' => 'Suited to structured rollouts with one system image across many desks.',
+    'aio.highlights_1' => 'One cable for power and one for the network: no tower, no separate screen, no clutter.',
+    'aio.highlights_2' => 'Built for computer labs, libraries, reception desks, and administrative stations.',
+    'aio.highlights_3' => 'Can start from the network, which suits managed rollouts with a shared system image.',
+    'aio.request_points_1' => 'Ask for quantities, delivery timing, and the system image you need.',
+    'aio.request_points_2' => 'Request the right fit for labs, front desks, or administrative teams.',
+    'aio.page_title' => 'All in One PC - ISO CITY',
+    'aio.category' => 'Desktop / AIO',
+    'aio.eyebrow' => 'Desktop Computing',
+    'aio.title' => 'ISO CITY All in One PC',
+    'aio.summary' => 'A single-unit desktop with a built-in Full HD screen, camera, and network, for labs, libraries, front desks, and administrative offices.',
+    'aio.info_title' => 'One unit on the desk: screen, computer, camera, and network in a single body.',
+    'aio.description' => 'The all in one PC puts an Intel Core i5 12450HX, 16 GB of memory, and a 256 GB SSD behind a built-in Full HD screen, with a camera, WiFi 5, Bluetooth, Gigabit Ethernet, and two HDMI outputs. It arrives with a USB keyboard and mouse and ISO City OS for PC, and goes from power on to the sign-in screen in under half a minute.',
+    'aio.specs_title' => 'All in One Line Overview',
+    'aio.specs_intro' => 'Where the unit fits and what it brings to a desk.',
+    'aio.request_title' => 'Request the All in One PC',
+    'aio.request_intro' => 'Use this form to request the all in one PC for a lab, library, office, or project deployment.',
+];

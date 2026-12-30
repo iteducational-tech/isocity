@@ -1,0 +1,5469 @@
+:root {
+  --container-max: 1200px;
+  --page-gutter: clamp(20px, 5vw, 64px);
+  --edge: max(var(--page-gutter), (100% - var(--container-max)) / 2);
+    --brand-blue: #0a84ff;
+    --brand-blue-strong: #0066ff;
+    /* retired 2026-12-06: the user wants no green accent anywhere on the site.
+       Every former use now reads --brand-blue; this stays only so a var() that
+       was missed cannot fall back to inherit. */
+    --brand-green: #0a84ff;
+    --brand-yellow: #ffcc00;
+    --brand-dark: #0f172a;
+    --bg: #f5f7fb;
+    --surface: rgba(255,255,255,0.74);
+    --text: #1d1d1f;
+    --muted: #5f6470;
+    --line: rgba(15,23,42,0.08);
+    --nav-h: 72px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  img, video { display: block; max-width: 100%; }
+
+  html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+
+  .container.container,
+  body .site-container {
+    width: 100%;
+    max-width: calc(var(--container-max) + var(--page-gutter) * 2);
+    margin-inline: auto;
+    padding-block: 0;
+    padding-inline: var(--page-gutter);
+  }
+
+  body :is(
+    .products-container, .ct-container, .faq-container, .cn-container, .gi-container,
+    .sol-overview-inner, .sol-categories-inner, .sol-framework-inner,
+    .about-hero-inner, .story-inner, .origin-inner, .campus-inner, .strategic-inner, .mv-inner,
+    .dsol-hero-inner, .dsol-intro-inner, .dsol-caps-inner, .dsol-impact-inner,
+    .dsol-model-inner, .dsol-process-inner, .dsol-products-inner, .dsol-buyers-inner,
+    .sol-hero-inner, .group-hero-inner, .faq-hero-inner,
+    .cd-hero-inner, .cd-intro-inner, .cd-products-inner, .cd-cta-inner,
+    .cd-wrap, .cd-specs, .cd-products, .cd-request,
+    .sol-strip-inner, .pship-hero-inner,
+    .hero-inner, .slider-inner, .subcat-inner, .layout, .page-inner
+  ) {
+    width: 100%;
+    max-width: calc(var(--container-max) + var(--page-gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Exo 2', sans-serif;
+    background: radial-gradient(circle at top left, rgba(10,132,255,0.10), transparent 30%), linear-gradient(180deg, #f5f7fb 0%, #eef4ff 100%);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; }
+
+  .topbar {
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    height: 38px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.72);
+    letter-spacing: 0.03em;
+  }
+  .topbar-inner,
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .topbar-inner { height: 100%; }
+  .topbar a { color: rgba(255,255,255,0.72); text-decoration: none; margin-inline-start: 16px; }
+  .topbar a:hover { color: #fff; }
+  .topbar-badges { display: flex; gap: 8px; align-items: center; }
+  .topbar-business-icon { vertical-align: -1px; margin-inline-end: 4px; }
+  .topbar-badges a {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.85) !important;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-inline-start: 0;
+    font-weight: 700;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    display: inline-flex;
+    align-items: center;
+  }
+  .topbar-badges a:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.28); color: #fff !important; transform: translateY(-1px); }
+  .topbar-badges a.green { border-color: rgba(10,132,255,0.35); color: #7fb4ff !important; }
+  .topbar-badges a.green:hover { background: rgba(10,132,255,0.12); border-color: rgba(10,132,255,0.6); }
+  /* language switch: its label is in the other language, so the Arabic word
+     gets no tracking or casing */
+
+  nav {
+    background: rgba(255,255,255,0.94);
+    border-block: 1px solid rgba(15,23,42,0.07);
+    box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    height: var(--nav-h);
+    position: sticky;
+    top: 0;
+    z-index: 110;
+    width: 100%;
+    margin-block: 0 16px;
+  }
+  .nav-inner { height: 100%; gap: 20px; }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-inline-end: 8px;
+    text-decoration: none;
+    padding-block: 8px;
+    border-radius: 16px;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .nav-logo:hover {
+    background: rgba(10,132,255,0.05);
+    transform: translateY(-1px);
+  }
+  /* the logo (emblem + ISO CITY, no tagline) reads at 30px; the old lockup with
+     its tagline needed less height for the same width */
+  .nav-logo img { display: block; width: auto; height: 30px; }
+  .nav-menu {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .nav-icons {
+    display: flex;
+    align-items: center;
+    margin-inline-start: auto;
+  }
+  .nav-menu a {
+    text-decoration: none;
+    color: #455266;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 0 16px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.02em;
+    border-radius: 12px;
+    transition: color .25s ease, background .25s ease, transform .25s ease, box-shadow .25s ease;
+    position: relative;
+  }
+  .nav-menu a::after {
+    content: '';
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 7px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(10,132,255,0.85), rgba(10,132,255,0.7));
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .2s ease;
+  }
+  .nav-menu a:hover,
+  .nav-menu a.active {
+    color: var(--brand-dark);
+    background: rgba(10,132,255,0.07);
+    transform: translateY(-1px);
+    box-shadow: inset 0 0 0 1px rgba(10,132,255,0.06);
+  }
+  .nav-menu a:hover::after,
+  .nav-menu a.active::after {
+    transform: scaleX(1);
+  }
+  .nav-contact-btn {
+    background: linear-gradient(135deg, rgba(10,132,255,0.16), rgba(0,102,255,0.10)) !important;
+    color: var(--brand-blue-strong) !important;
+    padding: 0 18px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(10,132,255,0.16) !important;
+    font-weight: 800 !important;
+    box-shadow: 0 12px 26px rgba(0,102,255,0.10);
+  }
+  .nav-contact-btn:hover {
+    box-shadow: 0 14px 28px rgba(0,102,255,0.16) !important;
+  }
+  /* ── Language toggle ─────────────────────────────────────────────
+     A segmented switch: a light glass track, two equal cells (EN | عربي) and
+     one navy thumb that sits under the active cell. The order stays
+     left-to-right in both page directions (dir="ltr" in the markup), so the
+     targets never trade places when the page flips - only the thumb moves.
+     --lt-pos is 0 under EN and 1 under عربي; the script in lang-toggle.php
+     flips .is-ar on click so the thumb glides across before the page changes.
+     Sizes still come from --lt-h, which every context below keeps tuning. */
+  .lang-toggle {
+    --lt-h: 36px;
+    --lt-pad: 3px;
+    --lt-gap: 2px;
+    --lt-pos: 0;
+    --lt-ink: #5b6b80;
+    --lt-ink-strong: #0f2137;
+    --lt-thumb: linear-gradient(160deg, #1c4274 0%, #0f2137 58%, #0a1830 100%);
+    --lt-slide: transform .34s cubic-bezier(.66, 0, .3, 1);
+    position: relative;
+    isolation: isolate;
+    flex: 0 0 auto;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+    align-items: stretch;
+    gap: var(--lt-gap);
+    block-size: var(--lt-h);
+    padding: var(--lt-pad);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f4f9 100%);
+    border: 1px solid rgba(15, 33, 55, .13);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 2px rgba(15, 33, 55, .06),
+      0 8px 18px -10px rgba(15, 33, 55, .35);
+    transition: box-shadow .25s ease, border-color .25s ease;
+  }
+  .lang-toggle.is-ar { --lt-pos: 1; }
+  /* the thumb: one cell wide, moved by whole cells */
+  .lang-toggle::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset-block: var(--lt-pad);
+    inset-inline-start: var(--lt-pad);
+    inline-size: calc((100% - 2 * var(--lt-pad) - var(--lt-gap)) / 2);
+    border-radius: 999px;
+    background: var(--lt-thumb);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .18),
+      inset 0 -1px 0 rgba(0, 0, 0, .28),
+      0 1px 2px rgba(15, 33, 55, .35),
+      0 5px 12px -3px rgba(15, 33, 55, .5);
+    transform: translateX(calc(var(--lt-pos) * (100% + var(--lt-gap))));
+    transition: var(--lt-slide);
+  }
+  .lang-toggle__opt {
+    position: relative;
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 2.75em;
+    padding-inline: .8em;
+    border-radius: 999px;
+    font-family: 'Rajdhani', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    line-height: 1;
+    color: var(--lt-ink);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: default;
+    transition: color .22s ease;
+  }
+  .lang-toggle__opt[lang="ar"] {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 13.5px;
+    letter-spacing: 0;
+    padding-block-end: .12em;   /* Arabic glyphs sit high in the line box */
+  }
+  .lang-toggle__opt.is-active { color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, .25); }
+  a.lang-toggle__opt { cursor: pointer; }
+  a.lang-toggle__opt:hover { color: var(--lt-ink-strong); }
+  a.lang-toggle__opt:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(10, 132, 255, .4); }
+  /* hovering the link: a soft blue halo on the track, and the thumb leans
+     3px toward the language it is about to move to */
+  .lang-toggle:has(a:hover) {
+    border-color: rgba(10, 132, 255, .34);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 2px rgba(15, 33, 55, .06),
+      0 0 0 4px rgba(10, 132, 255, .09),
+      0 10px 22px -10px rgba(10, 132, 255, .45);
+  }
+  .lang-toggle:has(a:hover)::before {
+    transform: translateX(calc(var(--lt-pos) * (100% + var(--lt-gap)) + (1 - 2 * var(--lt-pos)) * 3px));
+  }
+  /* mid-switch: the labels trade colours while the thumb crosses */
+  .lang-toggle.is-switching::before { transform: translateX(calc(var(--lt-pos) * (100% + var(--lt-gap)))); }
+  .lang-toggle.is-switching .lang-toggle__opt.is-active { color: var(--lt-ink); text-shadow: none; }
+  .lang-toggle.is-switching a.lang-toggle__opt { color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, .25); }
+  @media (prefers-reduced-motion: reduce) {
+    .lang-toggle, .lang-toggle::before, .lang-toggle__opt { transition: none; }
+  }
+  /* inner pages: the toggle closes the row at the far end of the bar */
+  .nav-icons .lang-toggle { margin-inline-end: 10px; }
+  .nav-icon-btn,
+  .nav-lang-btn {
+    background: rgba(255,255,255,0.9);
+    border: 1px solid rgba(15,23,42,0.08);
+    border-radius: 50%;
+    color: #4e5867;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color .2s, border-color .2s, transform .2s, box-shadow .2s, background .2s;
+  }
+  .nav-icon-btn:hover, .nav-lang-btn:hover {
+    color: var(--brand-blue-strong);
+    background: rgba(10,132,255,0.06);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(10,132,255,0.12);
+  }
+
+  /* RTL Mode */
+  .rtl-mode { direction: rtl; text-align: right; }
+  .rtl-mode .topbar { flex-direction: row-reverse; }
+  .rtl-mode .topbar > div:first-child { flex-direction: row-reverse; }
+  .rtl-mode nav { flex-direction: row-reverse; }
+  .rtl-mode .hero-content { text-align: right; }
+  .rtl-mode .prod-body { align-items: flex-end; text-align: right; }
+  .rtl-mode .footer-top { direction: rtl; }
+  .rtl-mode .topbar-badges { flex-direction: row-reverse; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0a84ff 0%, #0066ff 100%);
+    color: #fff;
+    padding: 14px 26px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    box-shadow: 0 14px 30px rgba(0,102,255,0.28);
+  }
+  .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 18px 34px rgba(0,102,255,0.34); }
+
+  .section-pad { padding-block: 64px; }
+  .section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(2rem, 2.8vw, 3rem);
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -0.04em;
+    text-transform: none;
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(15,23,42,0.08);
+  }
+  .section-title span { color: var(--brand-blue); }
+  .section-subtitle {
+    font-size: 14px;
+    color: #5d6677;
+    margin-top: -18px;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+  }
+  .section-intro {
+    max-width: 760px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #536076;
+    margin: -10px 0 30px;
+  }
+
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .prod-card {
+    border: 1px solid rgba(15,23,42,0.06);
+    border-radius: 26px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    cursor: pointer;
+    background: rgba(255,255,255,0.8);
+    box-shadow: 0 10px 28px rgba(15,23,42,0.04);
+    transition: box-shadow .28s ease, transform .25s ease, border-color .25s ease;
+  }
+  .prod-card:hover {
+    box-shadow: 0 20px 44px rgba(15,23,42,0.10);
+    transform: translateY(-6px);
+    border-color: rgba(10,132,255,0.18);
+  }
+  .prod-img-wrap {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #f3f8ff 0%, #edf4ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .prod-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .5s ease;
+  }
+  .prod-card:hover .prod-img-wrap img { transform: scale(1.06); }
+  .prod-body {
+    padding: 20px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+  }
+  .prod-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .prod-sub { font-size: 12.5px; color: #666; margin-bottom: 16px; line-height: 1.6; }
+  .prod-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    background: rgba(10,132,255,0.08);
+    color: var(--brand-blue-strong);
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: auto;
+    min-width: 128px;
+    text-align: center;
+  }
+  .prod-tag.green { background: rgba(10,132,255,0.10); color: #2563eb; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .why-card {
+    text-align: center;
+    padding: 28px 16px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(15,23,42,0.06);
+    box-shadow: 0 12px 28px rgba(15,23,42,0.04);
+    transition: background .2s, border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .why-card:hover { background: rgba(255,255,255,0.98); border-color: rgba(10,132,255,0.18); box-shadow: 0 18px 30px rgba(26,111,196,0.08); transform: translateY(-2px); }
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.92);
+    border: 1px solid #ddd;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: background .2s, box-shadow .2s;
+  }
+  .nav-arrow:hover { background: var(--brand-blue); color: #fff; border-color: var(--brand-blue); }
+  .nav-arrow.left { left: -18px; }
+  .nav-arrow.right { right: -18px; }
+
+  /* -- BANNER STRIP -- */
+  .banner-strip {
+    background: linear-gradient(90deg, #1a1a2e 0%, #2d2d44 50%, #1a1a2e 100%);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .banner-text h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+  }
+  .banner-text h2 em { color: var(--brand-blue); font-style: normal; }
+  .banner-text p { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 6px; max-width: 420px; }
+  .banner-badges { display: flex; gap: 12px; flex-wrap: wrap; }
+  .badge {
+    padding: 8px 18px;
+    border-radius: 2px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  .badge:hover { opacity: 0.85; }
+  .badge-blue { background: var(--brand-blue); color: #fff; }
+  .badge-green { background: var(--brand-blue); color: #fff; }
+  .badge-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.4); }
+
+  .about-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    width: 100%;
+    height: 100%;
+  }
+  .about-gallery-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+  .about-gallery-item img,
+  .about-gallery-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+  }
+  .about-gallery-item:hover img,
+  .about-gallery-item:hover video {
+    transform: scale(1.06);
+  }
+  .about-gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .about-gallery-label {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    right: 14px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    z-index: 2;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+
+  /* -- WHAT WE BUILD -- */
+  .build-section {
+    padding: 78px var(--page-gutter);
+    background:
+      radial-gradient(circle at top left, rgba(59,130,246,0.12), transparent 28%),
+      linear-gradient(180deg, #f6f9ff 0%, #eef4fb 100%);
+  }
+  .build-section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .build-section-header {
+    max-width: 760px;
+    margin-bottom: 36px;
+  }
+  .build-section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2563eb;
+    background: rgba(10,132,255,0.10);
+    border: 1px solid rgba(10,132,255,0.22);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .build-section-header h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 42px;
+    line-height: 1.05;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+  .build-section-header p {
+    max-width: 700px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #475569;
+  }
+  .build-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .build-card {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    background: rgba(255,255,255,0.88);
+    border: 1px solid rgba(148,163,184,0.18);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+    min-height: 260px;
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  }
+  .build-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(15,23,42,0.12);
+    border-color: rgba(59,130,246,0.3);
+  }
+  .build-card-media {
+    position: relative;
+    min-height: 100%;
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  }
+  .build-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .build-card-body {
+    padding: 26px 26px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .build-card-kicker {
+    display: inline-block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2563eb;
+    margin-bottom: 10px;
+  }
+  .build-card-body h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px;
+    line-height: 1.08;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+  .build-card-body p {
+    font-size: 14px;
+    line-height: 1.78;
+    color: #475569;
+  }
+
+  /* -- FEATURED PRODUCTS -- */
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .prod-card {
+    border: 1px solid #e8eaef;
+    border-radius: 14px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    cursor: pointer;
+    background: #fff;
+    transition: box-shadow .3s, transform .25s, border-color .25s;
+  }
+  .prod-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    transform: translateY(-6px);
+    border-color: #3b82f6;
+  }
+  .prod-img-wrap {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .prod-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .4s ease;
+  }
+  .prod-card:hover .prod-img-wrap img {
+    transform: scale(1.06);
+  }
+  .prod-body {
+    padding: 20px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+  }
+  .prod-icon { font-size: 60px; margin-bottom: 16px; }
+  .prod-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .prod-sub { font-size: 12.5px; color: #666; margin-bottom: 16px; line-height: 1.6; }
+  .prod-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    background: #eef4fb;
+    color: #0a0f1c;
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: auto;
+    min-width: 128px;
+    text-align: center;
+  }
+  .prod-tag.green { background: #e8f0fe; color: var(--brand-blue); }
+
+  /* -- WHY ISO CITY -- */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .why-card {
+    text-align: center;
+    padding: 28px 16px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e8eaef;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: background .2s, border-color .2s, box-shadow .2s;
+  }
+  .why-card:hover { background: #f0f5ff; border-color: #bbd0ef; box-shadow: 0 6px 20px rgba(26,111,196,0.08); }
+  .why-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    background: linear-gradient(145deg, #ffffff, #e8ecf4);
+    border-radius: 18px;
+    box-shadow:
+      6px 6px 16px rgba(0,0,0,0.1),
+      -4px -4px 12px rgba(255,255,255,0.8),
+      inset 0 1px 0 rgba(255,255,255,0.6);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .why-card:hover .why-icon {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow:
+      8px 10px 24px rgba(0,0,0,0.12),
+      -4px -4px 12px rgba(255,255,255,0.8),
+      inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+  .why-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .why-desc { font-size: 12px; color: #666; line-height: 1.6; }
+
+  /* -- AI STRIP -- */
+  /* -- THREE SECTORS -- */
+  .sectors-strip {
+    background: linear-gradient(160deg, #0a1020 0%, #1a2a4e 50%, #0e1d3a 100%);
+    padding: 72px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .sectors-strip::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(59,130,246,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .sectors-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .sectors-head {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .sectors-head h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .sectors-head h2 em { color: #3b82f6; font-style: normal; }
+  .sectors-head p {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .sector-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(59,130,246,0.12);
+    border-radius: 16px;
+    padding: 36px 28px;
+    transition: all .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .sector-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(59,130,246,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .sector-card:hover {
+    border-color: rgba(59,130,246,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  }
+  .sector-card:hover::before { opacity: 1; }
+  .sector-letter {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(59,130,246,0.18), rgba(99,102,241,0.08));
+    border: 1px solid rgba(59,130,246,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 8px 24px rgba(59,130,246,0.15), inset 0 1px 0 rgba(255,255,255,0.06);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .sector-letter img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgba(59,130,246,0.35));
+  }
+  .sector-card h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .sector-card p {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .sector-entities {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.7;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 14px;
+  }
+
+  /* -- PARTNERS / MENA -- */
+  .mena-strip {
+    background: #ffffff;
+    padding: 36px 48px;
+    text-align: center;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+  }
+  .mena-strip h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 20px;
+  }
+  .mena-flags { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
+  .flag-item { text-align: center; }
+  .flag-emoji { font-size: 30px; }
+  .flag-label { font-size: 11px; color: #777; margin-top: 4px; font-weight: 500; }
+
+  /* -- KEY FIGURES -- */
+  .key-figures-section {
+    padding: 86px var(--page-gutter) 100px;
+    /* the page's own light ground with a faint corner glow, like the
+       What-we-build band - the pastel blue band it had was the one section
+       on the page painted its own colour (harmonised 2026-12-06) */
+    background: radial-gradient(circle at top left, rgba(59,130,246,0.10), transparent 28%), #f5f7fb;
+  }
+  .key-figures-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .key-figures-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 52px;
+  }
+  .key-figures-label {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #3b82f6;
+    background: rgba(59,130,246,0.10);
+    border: 1px solid rgba(59,130,246,0.25);
+    padding: 7px 20px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .key-figures-header h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.08;
+    margin-bottom: 18px;
+  }
+  .key-figures-header p {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 15px;
+    color: #4b5a72;
+    line-height: 1.8;
+  }
+
+  /* --- BENTO GRID --- */
+  .kf-bento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  /* Tall image — spans all 3 rows, col 1 */
+  .kf-bento-img {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 460px;
+    border: none;
+    box-shadow: 0 14px 36px -16px rgba(8,25,45,0.35);
+  }
+  .kf-bento-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .kf-bento-img-badge {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(8,18,40,0.80);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+
+  /* Stat cards — col 2–3 */
+  .kf-bento > .kf-card:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .kf-bento > .kf-card:nth-child(3) { grid-column: 3; grid-row: 1; }
+  .kf-bento > .kf-card:nth-child(4) { grid-column: 2; grid-row: 2; }
+  .kf-bento > .kf-card:nth-child(5) { grid-column: 3; grid-row: 2; }
+  .kf-bento > .kf-card-wide         { grid-column: 2 / 4; grid-row: 3; }
+
+  .kf-card {
+    /* every figure card in the 15+ card's navy (user request 2026-12-08) */
+    background: linear-gradient(135deg, #071b2c 0%, #0f233d 35%, #12355d 100%);
+    border: 1px solid rgba(59,130,246,0.22);
+    border-radius: 16px;
+    padding: 30px 28px 26px;
+    box-shadow: 0 18px 36px -20px rgba(7,27,44,0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: box-shadow 0.22s, transform 0.22s;
+  }
+  .kf-card:hover {
+    box-shadow: 0 18px 40px -12px rgba(7,27,44,0.65), 0 0 25px rgba(37,99,235,0.22);
+    border-color: rgba(59,130,246,0.45);
+    transform: translateY(-4px);
+  }
+  .kf-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1;
+    color: #7fb4ff;
+  }
+  .kf-card-text h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+  .kf-card-text p {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 13px;
+    color: rgba(226,232,240,0.85);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* Wide card (15+) — horizontal layout */
+  .kf-card-wide {
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+    padding: 26px 36px;
+    /* the grid's one dark card, cut from the same cloth as the Laptops and
+       All-in-one cards above: every section on the page keeps one navy block */
+    background: linear-gradient(135deg, #071b2c 0%, #0f233d 35%, #12355d 100%);
+    border: 1px solid rgba(59,130,246,0.22);
+  }
+  .kf-card-wide:hover { border-color: rgba(59,130,246,0.45); box-shadow: 0 18px 40px -12px rgba(7,27,44,0.65), 0 0 25px rgba(37,99,235,0.22); }
+  .kf-card-wide .kf-num {
+    font-size: 76px;
+    flex-shrink: 0;
+    color: #7fb4ff;
+  }
+  .kf-card-wide .kf-card-text h3 { color: #ffffff; }
+  .kf-card-wide .kf-card-text p { color: rgba(226,232,240,0.85); }
+  .kf-card-wide .kf-card-text h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .kf-card-wide .kf-card-text p {
+    font-size: 14px;
+  }
+
+  /* -- PARTNERSHIP CTA -- */
+  .partner-cta-section {
+    padding: 60px 48px 80px;
+    background: #f5f7fa;
+  }
+  .partner-cta-card {
+    max-width: 960px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #1a3a6e 0%, #1e4d8c 50%, #1a3a6e 100%);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 64px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: transform .35s ease, box-shadow .35s ease;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .partner-cta-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 40px rgba(255,255,255,0.04);
+    border-color: rgba(255,255,255,0.12);
+  }
+  .partner-cta-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.1) 0%, transparent 55%);
+    pointer-events: none;
+    transition: opacity .35s;
+  }
+  .partner-cta-card:hover .partner-cta-glow {
+    background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.2) 0%, transparent 60%);
+  }
+  .partner-cta-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .partner-cta-inner h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    max-width: 620px;
+    margin-inline: auto;
+  }
+  .partner-cta-inner p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.8;
+    margin-bottom: 32px;
+    max-width: 580px;
+    margin-inline: auto;
+  }
+  .partner-cta-btn {
+    display: inline-block;
+    background: transparent;
+    color: #fff;
+    padding: 12px 32px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    transition: background .25s, border-color .25s, transform .2s, box-shadow .25s;
+  }
+  .partner-cta-card:hover .partner-cta-btn {
+    border-color: #3b82f6;
+    box-shadow: 0 0 20px rgba(59,130,246,0.2);
+  }
+  .partner-cta-btn:hover {
+    background: rgba(59,130,246,0.15);
+    border-color: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+  }
+
+  /* -- READY TO START (Split Panel) -- */
+  .ready-section {
+    --ready-edge: max(var(--page-gutter), (200% - var(--container-max)) / 2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 68vh;
+    position: relative;
+    background: linear-gradient(135deg, #0a1020 0%, #1a2a4e 50%, #0e1d3a 100%);
+  }
+
+  .ready-panel {
+    position: relative;
+    padding-block: 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Light panel */
+  .ready-panel-light {
+    background: transparent;
+    padding-inline-start: var(--ready-edge);
+    padding-inline-end: 48px;
+    border-inline-end: 1px solid rgba(59,130,246,0.18);
+  }
+
+  /* Dark panel */
+  .ready-panel-dark {
+    background: transparent;
+    padding-inline-start: 48px;
+    padding-inline-end: var(--ready-edge);
+  }
+
+  /* Large decorative number behind content */
+  .ready-panel-bg-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 240px;
+    font-weight: 700;
+    line-height: 1;
+    position: absolute;
+    bottom: -32px;
+    right: 32px;
+    opacity: 0.04;
+    color: #ffffff;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.04em;
+  }
+  .ready-panel-dark .ready-panel-bg-num {
+    color: #ffffff;
+    opacity: 0.04;
+  }
+
+  /* Gold "recommended" badge */
+  .ready-badge-recommended {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #3b82f6;
+    background: rgba(59,130,246,0.10);
+    border: 1px solid rgba(59,130,246,0.28);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 32px;
+    width: fit-content;
+  }
+  .ready-badge-recommended::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3b82f6;
+    flex-shrink: 0;
+  }
+
+  /* Step label */
+  .ready-panel-step {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #3b82f6;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .ready-panel-dark .ready-panel-step {
+    color: #3b82f6;
+  }
+
+  /* Headline */
+  .ready-panel h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.04;
+    margin-bottom: 18px;
+  }
+  .ready-panel-dark h2 {
+    color: #ffffff;
+  }
+
+  /* Description paragraph */
+  .ready-panel-desc {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    color: rgba(203,213,225,0.70);
+    line-height: 1.80;
+    margin-bottom: 32px;
+    max-width: 420px;
+  }
+  .ready-panel-dark .ready-panel-desc {
+    color: rgba(203,213,225,0.70);
+  }
+
+  /* Feature checklist */
+  .ready-feature-list {
+    list-style: none;
+    margin: 0 0 40px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .ready-feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(203,213,225,0.80);
+  }
+  .ready-panel-dark .ready-feature-list li {
+    color: rgba(203,213,225,0.80);
+  }
+  .ready-feature-list li::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3b82f6;
+    flex-shrink: 0;
+  }
+  .ready-panel-dark .ready-feature-list li::before {
+    background: #3b82f6;
+  }
+
+  /* Divider line */
+  .ready-panel-divider {
+    width: 48px;
+    height: 3px;
+    background: #3b82f6;
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+  .ready-panel-dark .ready-panel-divider {
+    background: #3b82f6;
+  }
+
+  /* Buttons */
+  .ready-panel-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 34px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 12px;
+    width: fit-content;
+    transition: all 0.26s cubic-bezier(.22,.68,0,1.2);
+  }
+  .ready-panel-btn-arrow { transition: transform 0.22s; }
+  .ready-panel-btn:hover .ready-panel-btn-arrow { transform: translateX(5px); }
+
+  .ready-panel-btn-blue {
+    background: #3b82f6;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+    border: 2px solid transparent;
+  }
+  .ready-panel-btn-blue:hover {
+    background: #2563eb;
+    box-shadow: 0 10px 36px rgba(59,130,246,0.50);
+    transform: translateY(-3px);
+  }
+  .ready-panel-btn-gold {
+    background: #3b82f6;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+    border: 2px solid transparent;
+  }
+  .ready-panel-btn-gold:hover {
+    background: #2563eb;
+    box-shadow: 0 10px 36px rgba(59,130,246,0.50);
+    transform: translateY(-3px);
+  }
+
+
+
+  /* -- FOOTER -- */
+  footer {
+    background: linear-gradient(180deg, #0d1520 0%, #070b12 100%);
+    color: rgba(255,255,255,0.65);
+    padding-block: 48px 24px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .footer-brand p { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 8px; }
+  .footer-brand p.desc { font-size: 11px; color: var(--brand-blue); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0; }
+  .footer-col h5 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; font-size: 12px; color: rgba(255,255,255,0.5); }
+  .footer-col ul li a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 12px; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--brand-blue); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* Scrolling marquee */
+  .marquee-section {
+    background: #f5f8ff;
+    padding: 26px 0 20px;
+  }
+  .marquee-wrap {
+    overflow: hidden;
+    background: #000;
+    padding: 14px 0;
+    max-width: 1240px;
+    margin: 0 auto;
+    border-radius: 14px;
+    box-shadow: 0 8px 26px rgba(30,77,140,0.18);
+  }
+  .marquee-inner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 40px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    height: 56px;
+  }
+  .marquee-item img {
+    height: 48px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    display: block;
+    opacity: 0.9;
+  }
+  .marquee-item::before { content: none; }
+
+  /* â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€ */
+  /* RESPONSIVE DESIGN                       */
+  /* â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€â-€ */
+
+  @media (max-width: 768px) {
+    .nav-menu { display: none; }
+    .nav-logo { margin-inline-end: auto; }
+    .section-pad { padding-block: 48px; }
+    .section-title { font-size: 18px; margin-bottom: 20px; }
+    .section-intro { font-size: 13px; margin-top: -10px; }
+    .build-section { padding: 56px var(--page-gutter); }
+    .build-section-header h2 { font-size: 34px; }
+    .build-grid { grid-template-columns: 1fr; }
+    .build-card { grid-template-columns: 200px minmax(0, 1fr); min-height: 240px; }
+    .prod-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .banner-strip { flex-direction: column; padding: 32px 24px; gap: 20px; }
+    .banner-text h2 { font-size: 24px; }
+    .sectors-strip { padding: 56px 24px; }
+    .sectors-head h2 { font-size: 32px; }
+    .sectors-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .key-figures-section { padding: 60px var(--page-gutter) 72px; }
+    .key-figures-header h2 { font-size: 34px; }
+    .kf-bento { grid-template-columns: 1fr; gap: 16px; }
+    .kf-bento-img { grid-column: 1; grid-row: auto; min-height: 240px; border-radius: 14px; }
+    .kf-bento > .kf-card:nth-child(n) { grid-column: 1; grid-row: auto; }
+    .kf-bento > .kf-card-wide { grid-column: 1; flex-direction: column; gap: 10px; padding: 24px 24px 22px; }
+    .kf-card-wide .kf-num { font-size: 56px; }
+    .kf-num { font-size: 50px; }
+    .partner-cta-section { padding: 40px 24px 60px; }
+    .partner-cta-card { padding: 48px 32px; border-radius: 12px; }
+    .partner-cta-inner h2 { font-size: 26px; }
+    .ready-section { grid-template-columns: 1fr; min-height: auto; }
+    .ready-panel { padding-block: 56px; }
+    .ready-panel-light,
+    .ready-panel-dark { padding-inline: var(--page-gutter); }
+    .ready-panel-light { border-inline-end: none; border-bottom: 1px solid rgba(59,130,246,0.18); }
+    .ready-panel h2 { font-size: 34px; }
+    .ready-panel-bg-num { font-size: 160px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 24px; }
+  }
+
+  @media (max-width: 640px) {
+    /* Not this section's: products.php uses .cat-icon and loads this file, so
+       this rule is what sizes ITS icons under 640px. The home page's old
+       category tiles are gone, but this stays until products.php owns it. */
+    .cat-icon { width: 58px; height: 58px; font-size: 32px; border-radius: 14px; }
+    :root { --nav-h: 60px; }
+    .topbar { display: none; }
+    nav { height: var(--nav-h); margin-block-end: 0; box-shadow: 0 6px 20px rgba(15,23,42,0.10); }
+    .nav-inner { gap: 12px; }
+    .nav-logo { padding-block: 6px; }
+    .nav-logo img { height: 36px; }
+    .nav-menu { display: none; }
+    .nav-icons { gap: 12px; }
+    .nav-icon-btn { font-size: 14px; }
+    .btn-primary { padding: 9px 18px; font-size: 12px; }
+    .marquee-section { padding: 16px 12px 14px; }
+    .marquee-wrap { padding: 8px 0; border-radius: 10px; }
+    .marquee-item { padding: 0 24px; font-size: 11px; }
+    .section-pad { padding-block: 40px; }
+    .section-title { font-size: 16px; margin-bottom: 16px; }
+    .section-intro { font-size: 12px; margin-top: -8px; margin-bottom: 20px; }
+    .build-section { padding: 42px var(--page-gutter); }
+    .build-section-header { margin-bottom: 24px; }
+    .build-section-header h2 { font-size: 28px; }
+    .build-section-header p { font-size: 13px; }
+    .build-card { grid-template-columns: 1fr; min-height: auto; }
+    .build-card-media { min-height: 220px; }
+    .build-card-body { padding: 22px 18px 20px; }
+    .build-card-body h3 { font-size: 22px; }
+    .build-card-body p { font-size: 13px; }
+    .banner-strip { padding: 24px 16px; flex-direction: column; }
+    .banner-text h2 { font-size: 20px; margin-bottom: 12px; }
+    .banner-text p { font-size: 12px; max-width: 100%; }
+    .badge { padding: 6px 14px; font-size: 11px; }
+    .prod-grid { grid-template-columns: 1fr; gap: 14px; }
+    .prod-card { padding: 20px 16px 14px; }
+    .prod-icon { font-size: 48px; }
+    .prod-name { font-size: 14px; }
+    .prod-sub { font-size: 11px; }
+    .sectors-strip { padding: 40px 16px; }
+    .sectors-head h2 { font-size: 26px; }
+    .sectors-grid { grid-template-columns: 1fr; gap: 14px; }
+    .sector-card { padding: 28px 20px; }
+    .sector-card h3 { font-size: 16px; }
+    .key-figures-section { padding: 48px var(--page-gutter) 60px; }
+    .key-figures-header { margin-bottom: 28px; }
+    .key-figures-header h2 { font-size: 30px; }
+    .key-figures-label { font-size: 13px; padding: 7px 16px; }
+    .key-figures-header p { font-size: 13px; }
+    .key-figures-media-card { min-height: 220px; border-radius: 22px; }
+    .key-figures-media-caption { left: 16px; right: 16px; bottom: 14px; font-size: 13px; }
+    .key-figures-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .key-figures-card { min-height: 180px; padding: 24px 20px; border-radius: 20px; }
+    .key-figures-number { font-size: 36px; margin-bottom: 12px; }
+    .key-figures-card h3 { font-size: 16px; margin-bottom: 10px; }
+    .key-figures-card p { font-size: 13px; }
+    .why-grid { grid-template-columns: 1fr; gap: 12px; }
+    .why-card { padding: 20px 14px; }
+    .why-icon { width: 56px; height: 56px; font-size: 28px; border-radius: 14px; }
+    .why-title { font-size: 13px; }
+    .why-desc { font-size: 11px; }
+    .mena-strip { padding: 28px 16px; }
+    .mena-strip h3 { font-size: 12px; margin-bottom: 16px; }
+    .mena-flags { gap: 16px; }
+    .flag-emoji { font-size: 24px; }
+    .flag-label { font-size: 10px; }
+    footer { padding-block: 36px 16px; }
+    .footer-top { grid-template-columns: 1fr; gap: 24px; padding-bottom: 24px; }
+    .footer-brand h4 { font-size: 18px; }
+    .footer-brand p { font-size: 10px; }
+    .footer-brand p.desc { font-size: 11px; }
+    .footer-col h5 { font-size: 12px; margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 11px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 16px; font-size: 10px; }
+    .footer-bottom span:last-child { flex-direction: column; gap: 8px; }
+  }
+
+  @media (max-width: 480px) {
+    .nav-logo { gap: 6px; margin-inline-end: auto; }
+    .nav-icon-btn { font-size: 13px; }
+    .btn-primary { padding: 8px 16px; font-size: 11px; }
+    .section-pad { padding-block: 32px; }
+    .section-title { font-size: 15px; }
+    .section-intro { font-size: 11.5px; }
+    .build-section-header h2 { font-size: 24px; }
+    .build-card-media { min-height: 190px; }
+    .build-card-body h3 { font-size: 20px; }
+    .marquee-item { padding: 0 20px; font-size: 10px; }
+    .banner-text h2 { font-size: 18px; }
+    .badge { padding: 5px 12px; font-size: 10px; }
+    .prod-icon { font-size: 40px; }
+    .prod-name { font-size: 13px; }
+    .sectors-head h2 { font-size: 22px; }
+    .sector-card { padding: 24px 16px; }
+    .key-figures-header { margin-bottom: 24px; }
+    .key-figures-header h2 { font-size: 24px; }
+    .key-figures-label { font-size: 12px; padding: 6px 14px; }
+    .key-figures-header p { font-size: 12.5px; }
+    .key-figures-media-grid { gap: 14px; margin-bottom: 20px; }
+    .key-figures-media-card { min-height: 190px; border-radius: 18px; }
+    .key-figures-grid { grid-template-columns: 1fr; gap: 12px; }
+    .key-figures-card { border-radius: 18px; padding: 22px 18px; min-height: auto; }
+    .key-figures-number { font-size: 32px; }
+    .key-figures-card h3 { font-size: 17px; }
+    .key-figures-card p { font-size: 12.5px; }
+    .sol-overview-desc { font-size: 12.5px; }
+    .mena-flags { gap: 12px; }
+    .flag-emoji { font-size: 22px; }
+    footer { padding-block: 28px 12px; }
+    .footer-brand h4 { font-size: 16px; }
+  }
+
+  @media (max-width: 360px) {
+    .section-title { font-size: 14px; }
+    .build-section-header h2 { font-size: 22px; }
+    .prod-grid { grid-template-columns: 1fr; }
+    .sectors-grid { grid-template-columns: 1fr; }
+    .mena-flags { gap: 10px; flex-wrap: wrap; }
+  }
+
+  @media (max-height: 600px) and (orientation: landscape) {
+  }
+
+  /* â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ
+     NAV LOGO TEXT (fallback when no logo.png)
+     â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ */
+  .nav-logo-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--brand-blue);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .nav-logo-text span { color: var(--brand-blue); }
+  .nav-logo-sub {
+    font-size: 9px;
+    color: #999;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: -2px;
+  }
+
+  /* â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ
+     MEGA MENU (Products dropdown)
+     â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ */
+  .nav-dropdown { position: relative; }
+  .nav-dropdown > a { display: flex; align-items: center; }
+  .mega-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-top: 3px solid var(--brand-blue);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+    z-index: 200;
+    padding: 0;
+    transition: opacity .25s, transform .25s, visibility .25s;
+    min-width: 520px;
+  }
+  .nav-dropdown:hover .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .mega-menu-inner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding: 24px 28px;
+  }
+  .mega-col h6 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .mega-col a {
+    display: block;
+    font-size: 13px;
+    color: #444;
+    text-decoration: none;
+    padding: 5px 0;
+    transition: color .15s, padding-left .15s;
+  }
+  .mega-col a:hover { color: var(--brand-blue); padding-inline-start: 6px; }
+
+  /* â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ
+     HAMBURGER BUTTON
+     â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid rgba(15,23,42,0.08);
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 9px 8px;
+    z-index: 300;
+    width: 40px;
+    height: 40px;
+    box-shadow: 0 8px 18px rgba(15,23,42,0.04);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .hamburger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px rgba(10,132,255,0.10);
+  }
+  .hamburger span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #495a70;
+    border-radius: 2px;
+    transition: transform .3s, opacity .2s;
+    margin: 0 auto;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ
+     MOBILE DRAWER + OVERLAY
+     â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ */
+  .mobile-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 250;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .mobile-overlay.open { display: block; opacity: 1; }
+  .mobile-drawer {
+    position: fixed;
+    top: 12px;
+    inset-inline-end: 12px;
+    width: min(300px, calc(100vw - 22px));
+    height: calc(100vh - 24px);
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    z-index: 260;
+    transform: translateX(calc(100% + 24px));
+    visibility: hidden;
+    transition: transform .3s ease;
+    overflow-y: auto;
+    box-shadow: -12px 18px 42px rgba(15,23,42,0.18);
+    border: 1px solid rgba(15,23,42,0.06);
+    border-radius: 22px;
+  }
+  .mobile-drawer.open { transform: translateX(0); visibility: visible; }
+  .rtl-mode .mobile-drawer { transform: translateX(calc(-100% - 24px)); }
+  .rtl-mode .mobile-drawer.open { transform: translateX(0); }
+  body.drawer-open { overflow: hidden; }
+  .mobile-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid #eef2f7;
+  }
+  .mobile-close {
+    background: rgba(10,132,255,0.07);
+    border: 1px solid rgba(10,132,255,0.12);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--brand-blue-strong);
+    line-height: 1;
+  }
+  .mobile-drawer-links {
+    padding: 12px 10px 18px;
+  }
+  .mobile-drawer-links > a {
+    display: block;
+    padding: 12px 16px;
+    margin: 4px 0;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #334155;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: background .15s, color .15s, border-color .15s, transform .15s;
+  }
+  .mobile-drawer-links > a:hover,
+  .mobile-drawer-links > a.active {
+    background: rgba(10,132,255,0.07);
+    color: var(--brand-blue-strong);
+    border-color: rgba(10,132,255,0.10);
+    transform: translateX(-2px);
+  }
+  .mobile-sub-links {
+    padding: 4px 0 8px;
+    background: #fafbfd;
+  }
+  .mobile-sub-links a {
+    display: block;
+    padding: 8px 24px 8px 36px;
+    font-size: 13px;
+    color: #666;
+    text-decoration: none;
+    transition: color .15s;
+  }
+  .mobile-sub-links a:hover { color: var(--brand-blue); }
+
+  /* â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ
+     FOOTER SOCIAL ICONS
+     â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ */
+  .footer-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .footer-follow-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+    margin-bottom: 4px;
+  }
+  .footer-social a {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .footer-social a:hover {
+    background: var(--brand-blue);
+    border-color: var(--brand-blue);
+    color: #fff;
+  }
+  .footer-social a svg { width: 15px; height: 15px; }
+  .footer-col ul li a.footer-cta {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .footer-col ul li a.footer-cta:hover { background: var(--brand-blue); border-color: var(--brand-blue); color: #fff; }
+  .footer-legal { display: flex; gap: 20px; }
+  .footer-legal a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color .2s; }
+  .footer-legal a:hover { color: #fff; }
+
+  /* ════════════════════════════════════════════
+     SEARCH OVERLAY
+     ════════════════════════════════════════════ */
+  .search-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 500;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 12vh;
+  }
+  .search-overlay.open { display: flex; animation: searchFadeIn .2s ease; }
+  @keyframes searchFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .search-overlay-inner {
+    background: #fff;
+    border-radius: 14px;
+    width: 90%;
+    max-width: 560px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+    overflow: hidden;
+    position: relative;
+    animation: searchSlideIn .25s ease;
+  }
+  @keyframes searchSlideIn { from { opacity: 0; transform: translateY(-16px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .search-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 26px;
+    color: #999;
+    cursor: pointer;
+    z-index: 2;
+    line-height: 1;
+    transition: color .15s;
+  }
+  .search-close:hover { color: #333; }
+  .search-box {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px;
+    border-bottom: 1px solid #eee;
+    gap: 12px;
+  }
+  .search-box-icon { color: #aaa; flex-shrink: 0; }
+  .search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #111;
+    background: transparent;
+  }
+  .search-input::placeholder { color: #bbb; font-weight: 500; }
+  .search-results {
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 0;
+  }
+  .search-result-item {
+    display: block;
+    padding: 14px 20px;
+    text-decoration: none;
+    border-bottom: 1px solid #f5f5f5;
+    transition: background .15s;
+  }
+  .search-result-item:hover { background: #f0f6ff; }
+  .search-result-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 2px;
+  }
+  .search-result-desc {
+    font-size: 12.5px;
+    color: #777;
+    line-height: 1.5;
+  }
+  .search-result-item mark {
+    background: rgba(10,132,255,0.15);
+    color: #2563eb;
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+  .search-no-results {
+    padding: 28px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #999;
+  }
+  .search-hint {
+    padding: 10px 20px;
+    font-size: 11px;
+    color: #bbb;
+    border-top: 1px solid #eee;
+    text-align: center;
+  }
+  .search-hint kbd {
+    display: inline-block;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-family: inherit;
+    font-size: 10px;
+    color: #888;
+  }
+
+  @media (max-width: 640px) {
+    .search-overlay { padding-top: 6vh; }
+    .search-overlay-inner { width: 95%; border-radius: 10px; }
+    .search-input { font-size: 16px; }
+    .search-results { max-height: 50vh; }
+  }
+     â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity .6s ease-out, transform .6s ease-out;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ
+     SHARED PAGE STYLES (reused across pages)
+     â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ */
+  /* Page hero (generic dark) */
+  .page-hero-dark {
+    background: linear-gradient(135deg, #0d1b3e 0%, #1a3a6e 50%, #0e2952 100%);
+    padding-block: 56px 48px;
+    padding-inline: var(--edge);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-hero-dark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a6fc4' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .page-hero-dark h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px;
+  }
+  .page-hero-dark h1 span { color: var(--brand-blue); }
+  .page-hero-dark p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Public forms: shared pieces (consultation, inquiry, contact) ── */
+  .form-hp { position: absolute !important; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-alert { margin: 0 0 20px; padding: 14px 18px; border-radius: 10px; background: #fff5f5; border: 1px solid #f5c2c2; color: #a01c1c; font-family: 'Exo 2', sans-serif; font-size: 13px; line-height: 1.7; }
+  .form-alert[hidden], .form-done[hidden], .form-done-ref[hidden], #contact-form-wrap[hidden] { display: none !important; }
+  .form-alert strong { display: block; font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .form-alert ul { margin: 0; padding-inline-start: 18px; }
+  .form-done { text-align: center; padding: 18px 6px 8px; }
+  .form-done-icon { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: rgba(10,132,255,0.12); display: flex; align-items: center; justify-content: center; }
+  .form-done-icon svg { width: 30px; height: 30px; stroke: #0a84ff; stroke-width: 2.4; fill: none; }
+  .form-done h3 { font-family: 'Rajdhani', sans-serif; font-size: 24px; font-weight: 700; color: #0a0f1c; margin-bottom: 10px; text-transform: none; }
+  .form-done p { font-family: 'Exo 2', sans-serif; font-size: 14px; color: #5f6470; line-height: 1.8; margin: 0 auto 10px; max-width: 440px; }
+  .form-done p.form-done-ref { display: inline-block; padding: 8px 18px; border-radius: 999px; background: #f3f6fb; border: 1px solid #e0e7f1; color: #1f2937; font-size: 13px; margin-bottom: 14px; }
+  .form-done-ref strong { font-family: 'Rajdhani', sans-serif; font-size: 16px; letter-spacing: 0.04em; margin-inline-start: 4px; }
+  .form-done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+  .form-done-btn { display: inline-block; padding: 11px 24px; border-radius: 8px; background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; transition: transform .15s; }
+  .form-done-btn:hover { transform: translateY(-2px); }
+  .form-done-btn-ghost { background: transparent; color: #2563eb; border: 1.5px solid #c7d7f5; }
+
+  /* Breadcrumb (generic) */
+  .breadcrumb-bar {
+    padding: 10px 40px;
+    font-size: 11.5px;
+    color: #888;
+    border-bottom: 1px solid #f0f0f0;
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .breadcrumb-bar a { color: #888; text-decoration: none; }
+  .breadcrumb-bar a:hover { color: var(--brand-blue); }
+  .breadcrumb-bar .sep { color: #ccc; font-size: 10px; }
+  .breadcrumb-bar .current { color: #333; font-weight: 600; }
+
+  /* Section container */
+  .container { max-width: 1200px; margin: 0 auto; padding: 56px 32px; }
+  .container-sm { max-width: 960px; margin: 0 auto; padding: 56px 32px; }
+
+  /* Section header (centered) */
+  .sec-heading {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .sec-heading h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 10px;
+  }
+  .sec-heading h2 span { color: var(--brand-blue); }
+  .sec-heading p {
+    font-size: 14px;
+    color: #666;
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin: 40px 0;
+  }
+  .stat-card {
+    text-align: center;
+    padding: 28px 16px;
+    background: #f8f9fc;
+    border-radius: 8px;
+    border: 1px solid #edf0f7;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .stat-card:hover { background: #eef3fc; border-color: #bbd0ef; transform: translateY(-2px); }
+  .stat-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--brand-blue);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+
+  /* Icon card grid */
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .icon-card {
+    padding: 32px 24px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    transition: box-shadow .25s, transform .2s, border-color .2s;
+  }
+  .icon-card:hover {
+    box-shadow: 0 6px 28px rgba(26,111,196,0.1);
+    transform: translateY(-3px);
+    border-color: #c8d8ef;
+  }
+  .icon-card-icon {
+    width: 52px;
+    height: 52px;
+    background: #eef3fc;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .icon-card-icon.green { background: #e8f0fb; }
+  .icon-card-icon.dark { background: #1a1a2e; }
+  .icon-card h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .icon-card p { font-size: 13px; color: #666; line-height: 1.6; }
+
+  /* CTA Section */
+  .cta-section {
+    background: linear-gradient(135deg, #0d1b3e 0%, #1a3a6e 100%);
+    padding: 56px 40px;
+    text-align: center;
+  }
+  .cta-section h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .cta-section h2 span { color: var(--brand-blue); }
+  .cta-section p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    max-width: 480px;
+    margin: 0 auto 24px;
+    line-height: 1.7;
+  }
+  .cta-section .btn-primary { background: var(--brand-blue); }
+  .cta-section .btn-primary:hover { background: var(--brand-blue-strong); }
+
+  /* Timeline */
+  .timeline { position: relative; padding: 20px 0; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: #e0e0e0;
+    top: 0;
+  }
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .timeline-item:nth-child(odd) { flex-direction: row; }
+  .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+  .timeline-content {
+    width: 44%;
+    background: #fff;
+    padding: 24px;
+    border-radius: 6px;
+    border: 1px solid #e8e8e8;
+    transition: box-shadow .2s;
+  }
+  .timeline-content:hover { box-shadow: 0 4px 20px rgba(26,111,196,0.1); }
+  .timeline-dot {
+    width: 16px;
+    height: 16px;
+    background: var(--brand-blue);
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px var(--brand-blue);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 24px;
+    z-index: 2;
+  }
+  .timeline-year {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand-blue);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .timeline-content h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #111;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .timeline-content p { font-size: 13px; color: #666; line-height: 1.6; }
+
+  /* Partner logos row */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    align-items: center;
+  }
+  .logo-item {
+    background: #f8f9fc;
+    border: 1px solid #edf0f7;
+    border-radius: 6px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .logo-item:hover { border-color: #bbd0ef; box-shadow: 0 4px 16px rgba(26,111,196,0.08); }
+  .logo-item span {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #888;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Form styles */
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 13px;
+    color: #333;
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: var(--brand-blue);
+    box-shadow: 0 0 0 3px rgba(26,111,196,0.1);
+  }
+  .form-textarea { min-height: 120px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .btn-submit {
+    display: inline-block;
+    background: var(--brand-blue);
+    color: #fff;
+    padding: 12px 32px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .btn-submit:hover { background: #1558a0; transform: translateY(-1px); }
+
+  /* Two-col layout */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .two-col-text h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 14px;
+  }
+  .two-col-text h2 span { color: var(--brand-blue); }
+  .two-col-text p { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 16px; }
+
+  /* â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ
+     RESPONSIVE --- MOBILE-NAV
+     â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ */
+  @media (max-width: 1100px) {
+    .hamburger { display: flex; }
+    .nav-menu { display: none; }
+    .mega-menu { display: none; }
+    .nav-icons .lang-toggle { --lt-h: 34px; margin-inline-end: 10px; }
+    body.page-home .nav-icons::before { display: none; }
+  }
+
+  @media (max-width: 380px) {
+    .lang-toggle__opt { min-inline-size: 2.3em; padding-inline: .6em; }
+    .nav-icons .lang-toggle { margin-inline-end: 8px; }
+  }
+
+  @media (max-width: 768px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .icon-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; gap: 32px; }
+    .logo-grid { grid-template-columns: repeat(3, 1fr); }
+    .timeline::before { left: 20px; }
+    .timeline-item,
+    .timeline-item:nth-child(even) { flex-direction: row; padding-inline-start: 48px; }
+    .timeline-content { width: 100%; }
+    .timeline-dot { left: 20px; transform: translateX(-50%); }
+    .form-row { grid-template-columns: 1fr; }
+    .page-hero-dark { padding-block: 40px 36px; padding-inline: var(--edge); }
+    .page-hero-dark h1 { font-size: 30px; }
+    .sec-heading h2 { font-size: 24px; }
+    .container, .container-sm { padding: 40px 20px; }
+    .breadcrumb-bar { padding: 10px 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .stats-row { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat-card { padding: 20px 12px; }
+    .stat-num { font-size: 28px; }
+    .logo-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .page-hero-dark h1 { font-size: 24px; }
+    .page-hero-dark p { font-size: 12px; }
+    .cta-section { padding: 40px 20px; }
+    .cta-section h2 { font-size: 24px; }
+  }
+
+/* =========================================================
+   HOME HERO  -  editorial split
+   The nav sits on a white strip; under it one rounded card is cut
+   into a solid navy panel that carries the copy (start side) and the
+   campus photograph filling the end side edge to edge, bright and
+   untouched, melting into the panel along one soft seam. Four lines
+   of copy, two buttons, three quiet figures - nothing else. Logical
+   properties throughout, so the Arabic page mirrors by itself.
+   Chosen 2026-12-07 by a three-judge panel over two alternatives
+   (full-bleed photo, centred copy on a white veil).
+   ========================================================= */
+body.page-home { background: #fff; }
+body.page-home .topbar { display: none; }
+
+.hero {
+  position: relative;
+  background: #fff;
+  --hero-gutter: 24px;
+  padding-inline: var(--hero-gutter);
+}
+.hero__card {
+  /* inline-size, not size: the nav rules below measure in cqw and the
+     card takes its height from its content */
+  container-type: inline-size;
+  container-name: herocard;
+  position: relative;
+  isolation: isolate;
+  max-inline-size: 1920px;   /* past this the photograph would only be stretched */
+  margin-inline: auto;
+  background: #fff;
+
+  /* read by the home-page nav rules */
+  --frame: 0px;
+  --nav-h: clamp(64px, 5.6cqw, 84px);
+  --nav-link-family: 'Rajdhani', system-ui, sans-serif;
+  --nav-link-size: clamp(1rem, 1.15cqw, 1.3rem);
+  --nav-link-weight: 500;
+  --nav-link-spacing: .02em;
+  --hero-accent: #0a84ff;
+
+  /* the hero's own palette: navy ground, brand blue as the one accent */
+  --hero-navy: #0f2137;
+  --hero-blue: #0a84ff;
+  --hero-blue-strong: #0066ff;   /* button fill: #0a84ff only reaches 3.6:1 under white type */
+  --hero-blue-tint: #8ec2ff;
+  --hero-ink-soft: rgba(255, 255, 255, .80);
+  --hero-ink-mute: rgba(255, 255, 255, .64);
+  --hero-hairline: rgba(255, 255, 255, .14);
+  --hero-pad: clamp(28px, 4.6cqw, 68px);
+  --hero-radius: clamp(24px, 2.6cqw, 36px);
+}
+
+/* ---------- nav: a transparent bar across the white strip ---------- */
+body.page-home nav {
+  position: absolute;
+  inset-block-start: var(--frame);
+  inset-inline: 0;
+  width: 100%;
+  height: var(--nav-h);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  clip-path: none;
+  z-index: 20;
+  /* the bar paints nothing and takes no clicks; its controls opt back in */
+  pointer-events: none;
+}
+body.page-home .nav-logo,
+body.page-home .nav-menu,
+body.page-home .nav-icons { pointer-events: auto; }
+
+body.page-home .nav-inner {
+  max-width: none;
+  height: 100%;
+  gap: 0;
+  padding-inline: var(--hero-pad);   /* the logo lines up with the copy below */
+}
+body.page-home .nav-logo { padding-block: 0; margin-inline-end: 2cqw; }
+body.page-home .nav-logo img { block-size: calc(var(--nav-h) * .52); inline-size: auto; }
+
+body.page-home .nav-menu {
+  flex: 1;
+  justify-content: flex-end;
+  gap: 1.9cqw;
+}
+body.page-home .nav-menu a,
+body.page-home .nav-menu .nav-contact-btn {
+  height: auto;
+  padding: 0 !important;
+  color: #0f2137 !important;
+  font-family: var(--nav-link-family);
+  font-size: var(--nav-link-size);
+  font-weight: var(--nav-link-weight) !important;
+  letter-spacing: var(--nav-link-spacing);
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  transform: none;
+}
+body.page-home .nav-menu a::after { display: none; }
+body.page-home .nav-icons::before {
+  content: '';
+  flex: 0 0 auto;
+  inline-size: 1px;
+  block-size: calc(var(--nav-h) * .32);
+  margin-inline: 1.6cqw 1.4cqw;
+  background: rgba(15, 33, 55, .16);
+}
+body.page-home .lang-toggle { --lt-h: clamp(32px, 2.1cqw, 40px); }
+body.page-home .lang-toggle__opt { font-size: clamp(12px, .8cqw, 14.5px); }
+body.page-home .lang-toggle__opt[lang="ar"] { font-size: clamp(12.5px, .84cqw, 15px); }
+body.page-home .nav-icons .lang-toggle { margin-inline-end: 0; }
+/* Two-word labels (About Us, Contact Us) must never break onto two lines. On a
+   narrow card - small laptops - the row is tightened instead. */
+body.page-home .nav-menu a { white-space: nowrap; }
+@container herocard (max-width: 1400px) {
+  body.page-home .nav-menu { gap: 1.1cqw; }
+  body.page-home .nav-menu a,
+  body.page-home .nav-menu .nav-contact-btn { font-size: clamp(.84rem, 1.14cqw, 1rem); }
+  body.page-home .nav-logo { margin-inline-end: 1.1cqw; }
+  body.page-home .lang-toggle { --lt-h: 32px; }
+  body.page-home .lang-toggle__opt { font-size: 12px; padding-inline: .7em; }
+  body.page-home .lang-toggle__opt[lang="ar"] { font-size: 12.5px; }
+  body.page-home .nav-icons::before { margin-inline: 1.1cqw 1cqw; }
+}
+body.page-home .nav-menu a:hover,
+body.page-home .nav-menu .nav-contact-btn:hover { color: var(--hero-accent) !important; }
+/* the page you are on reads in the brand blue, on the home bar and every other */
+body.page-home .nav-menu a.active { color: var(--hero-accent) !important; }
+
+/* ---------- every other page: the same bar as the home page ----------
+   The home bar lives inside the hero card and measures in the card's cqw;
+   here the same numbers are written against the viewport minus the card's
+   24px gutters, so the logo, the links, the divider and the language switch
+   land where they do on the home page and nothing moves when you change page.
+   It stays sticky, which the home bar cannot be. No topbar, as on home. */
+body:not(.page-home) .topbar { display: none; }
+body:not(.page-home) {
+  --nav-h: clamp(64px, calc((100vw - 48px) * .056), 84px);
+  --nav-pad: calc(24px + clamp(28px, (min(100cqw, 1968px) - 48px) * .046, 68px));   /* read inside the bar: cqw = the bar's width */
+}
+body:not(.page-home) nav {
+  height: var(--nav-h);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(15, 33, 55, .07);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  /* the bar measures its contents against itself, minus the home card's gutters */
+  container-type: inline-size;
+}
+body:not(.page-home) .nav-inner {
+  max-width: none;
+  height: 100%;
+  gap: 0;
+  padding-inline: var(--nav-pad);
+}
+body:not(.page-home) .nav-logo { padding-block: 0; margin-inline-end: calc((100cqw - 48px) * 0.02); }
+body:not(.page-home) .nav-logo img { block-size: calc(var(--nav-h) * .52); inline-size: auto; }
+body:not(.page-home) .nav-menu { flex: 1; justify-content: flex-end; gap: calc((100cqw - 48px) * 0.019); }
+body:not(.page-home) .nav-menu a,
+body:not(.page-home) .nav-menu .nav-contact-btn {
+  height: auto;
+  padding: 0 !important;
+  color: #0f2137 !important;
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-size: clamp(1rem, calc((100cqw - 48px) * 0.0115), 1.3rem);
+  font-weight: 500 !important;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none;
+}
+body:not(.page-home) .nav-menu a::after { display: none; }
+body:not(.page-home) .nav-menu a:hover,
+body:not(.page-home) .nav-menu a.active { color: #0a84ff !important; }
+body:not(.page-home) .nav-icons::before {
+  content: '';
+  flex: 0 0 auto;
+  inline-size: 1px;
+  block-size: calc(var(--nav-h) * .32);
+  margin-inline: calc((100cqw - 48px) * 0.016) calc((100cqw - 48px) * 0.014);
+  background: rgba(15, 33, 55, .16);
+}
+body:not(.page-home) .lang-toggle { --lt-h: clamp(32px, calc((100cqw - 48px) * 0.021), 40px); }
+body:not(.page-home) .lang-toggle__opt { font-size: clamp(12px, calc((100cqw - 48px) * 0.008), 14.5px); }
+body:not(.page-home) .lang-toggle__opt[lang="ar"] { font-size: clamp(12.5px, calc((100cqw - 48px) * 0.0084), 15px); }
+body:not(.page-home) .nav-icons .lang-toggle { margin-inline-end: 0; }
+/* the home card is narrower than 1400px below a 1448px window */
+@media (max-width: 1448px) {
+  body:not(.page-home) .nav-menu { gap: calc((100cqw - 48px) * 0.011); }
+  body:not(.page-home) .nav-menu a,
+  body:not(.page-home) .nav-menu .nav-contact-btn { font-size: clamp(.84rem, calc((100cqw - 48px) * 0.0114), 1rem); }
+  body:not(.page-home) .nav-logo { margin-inline-end: calc((100cqw - 48px) * 0.011); }
+  body:not(.page-home) .lang-toggle { --lt-h: 32px; }
+  body:not(.page-home) .lang-toggle__opt { font-size: 12px; padding-inline: .7em; }
+  body:not(.page-home) .lang-toggle__opt[lang="ar"] { font-size: 12.5px; }
+  body:not(.page-home) .nav-icons::before { margin-inline: calc((100cqw - 48px) * 0.011) calc((100cqw - 48px) * 0.01); }
+}
+@media (max-width: 1180px) and (min-width: 761px) {
+  body:not(.page-home) { --nav-pad: calc(24px + clamp(28px, (100cqw - 48px) * .04, 44px)); }
+}
+@media (max-width: 1100px) {
+  body:not(.page-home) .nav-icons::before { display: none; }
+}
+@media (max-width: 760px) {
+  body:not(.page-home) { --nav-h: 60px; --nav-pad: 32px; }
+  body:not(.page-home) .nav-logo img { block-size: 30px; }
+}
+
+/* ---------- the split card ---------- */
+.hero__split {
+  position: relative;
+  /* the white band the nav lives in. Set here rather than as the card's
+     padding: --nav-h is in cqw, and only inside the card do those resolve
+     against the card (on the card itself they would read the viewport,
+     leaving the band a few pixels taller than the bar) */
+  margin-block-start: var(--nav-h);
+  display: grid;
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+  /* a minimum, never a fixed height: on a short window (or a zoomed page)
+     the copy would otherwise be clipped at the foot - the figures went first */
+  min-block-size: clamp(560px, calc(100vh - var(--nav-h) - 40px), 740px);
+  min-block-size: clamp(560px, calc(100svh - var(--nav-h) - 40px), 740px);
+  overflow: hidden;
+  border-radius: var(--hero-radius);
+  background: var(--hero-navy);
+  color: #fff;
+}
+
+/* ---------- copy panel ---------- */
+.hero__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding: var(--hero-pad);
+  padding-block-end: 0;
+}
+.hero__main {
+  margin-block: auto;                          /* centred in the room above the figures */
+  padding-block: 0 clamp(36px, 4cqw, 60px);    /* a touch above true centre */
+}
+.hero__eyebrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 clamp(16px, 2cqw, 26px);
+  font-family: 'Exo 2', sans-serif;
+  font-size: clamp(13.5px, 1.05cqw, 15px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  color: var(--hero-blue-tint);
+  text-wrap: balance;
+}
+.hero__eyebrow::before {
+  content: '';
+  flex: 0 0 auto;
+  inline-size: 28px;
+  block-size: 2px;
+  margin-block-start: calc(.725em - 1px);   /* on the first line's midline */
+  border-radius: 2px;
+  background: var(--hero-blue);
+}
+.hero__eyebrow strong { font-weight: 700; color: #fff; }
+
+.hero__title {
+  margin: 0 0 clamp(18px, 2cqw, 28px);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: clamp(60px, 10.4cqw, 150px);
+  line-height: .9;
+  letter-spacing: -.005em;
+  color: #fff;
+}
+/* Arabic page: the wordmark is Latin, so it keeps the display face at full
+   size instead of the Cairo fallback rtl.css gives every heading. */
+html[lang="ar"] .hero__card .hero__title {
+  font-family: 'Rajdhani', sans-serif !important;
+  font-size: clamp(60px, 10.4cqw, 150px);
+  font-weight: 700;
+  line-height: .9;
+}
+.hero__desc {
+  max-inline-size: 46ch;
+  margin: 0 0 clamp(26px, 2.6cqw, 36px);
+  font-family: 'Exo 2', sans-serif;
+  font-size: clamp(15.5px, 1.2cqw, 18px);
+  line-height: 1.6;
+  color: var(--hero-ink-soft);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-block-size: 52px;
+  padding-inline: 26px;
+  border-radius: 999px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: .03em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.hero__btn svg { inline-size: 18px; block-size: 18px; flex: 0 0 auto; }
+[dir="rtl"] .hero__btn svg,
+.rtl-mode .hero__btn svg { transform: scaleX(-1); }
+.hero__btn--primary { background: var(--hero-blue-strong); color: #fff; }
+.hero__btn--primary:hover { background: var(--hero-blue); }
+.hero__btn--ghost { border: 1px solid rgba(255, 255, 255, .36); color: #fff; }
+.hero__btn--ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
+.hero__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* three figures, docked to the panel's foot (the fourth lives in Key Figures) */
+.hero__figures {
+  list-style: none;
+  margin: 0;
+  padding: clamp(18px, 2cqw, 26px) 0 clamp(24px, 2.8cqw, 36px);
+  display: flex;
+  border-block-start: 1px solid var(--hero-hairline);
+}
+.hero__figures li {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-inline-start: clamp(16px, 1.8cqw, 26px);
+  border-inline-start: 1px solid var(--hero-hairline);
+}
+.hero__figures li:first-child { padding-inline-start: 0; border-inline-start: 0; }
+.hero__num {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 2.6cqw, 38px);
+  line-height: 1;
+  color: #fff;
+}
+.hero__lbl {
+  font-family: 'Exo 2', sans-serif;
+  font-size: clamp(12px, .95cqw, 13.5px);
+  line-height: 1.35;
+  color: var(--hero-ink-mute);
+}
+
+/* ---------- photograph: bright, sharp, no scrim; one soft seam ---------- */
+.hero__photo {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  background: var(--hero-navy);
+}
+.hero__photo img {
+  /* out of flow, so the picture follows the card's height instead of setting it */
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  /* assets/photos/hero-pic.webp is the middle of the client's photograph
+     (assets/alawneh/hero_pic.png, x 340-1300): the two big foreground pillars
+     are cut away, because whichever side the seam is on (left in English,
+     right in Arabic) a pillar under it read as a grey slab once the panel grew
+     wider than about 0.97:1. What is left - ceiling lights, circuit railings,
+     the reception desk - only ever loses a little sky or floor. */
+  object-position: 50% 22%;
+}
+/* the campus film (assets/videos/hero-1080.mp4, hero-720.mp4 on phones) fills
+   the same frame. It is 16:9 footage cut from many shots, so it is simply
+   centred at every width: none of the photograph's crops above apply. */
+.hero__photo video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.hero__photo::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 30%;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    var(--hero-navy) 0%,
+    rgba(15, 33, 55, .86) 16%,
+    rgba(15, 33, 55, .5) 42%,
+    rgba(15, 33, 55, .16) 72%,
+    rgba(15, 33, 55, 0) 100%);
+}
+/* gradients do not mirror with logical properties, so the seam is written twice */
+[dir="rtl"] .hero__photo::after,
+.rtl-mode .hero__photo::after {
+  background: linear-gradient(270deg,
+    var(--hero-navy) 0%,
+    rgba(15, 33, 55, .86) 16%,
+    rgba(15, 33, 55, .5) 42%,
+    rgba(15, 33, 55, .16) 72%,
+    rgba(15, 33, 55, 0) 100%);
+}
+
+/* ---------- entrance: one settle of the photograph, the copy rising once ----------
+   Every motion here ends; nothing pulses. The title arrives letter by letter
+   through split-text.js, so it is left out of the rise. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__photo img {
+    transform-origin: 60% 50%;
+    animation: hero-settle 18s cubic-bezier(.16, .6, .2, 1) both;
+  }
+  @keyframes hero-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+  .hero__eyebrow, .hero__desc, .hero__actions, .hero__figures {
+    animation: hero-rise .8s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .hero__eyebrow  { animation-delay: .05s; }
+  .hero__desc     { animation-delay: .32s; }
+  .hero__actions  { animation-delay: .44s; }
+  .hero__figures  { animation-delay: .58s; }
+  @keyframes hero-rise { from { opacity: 0; transform: translateY(14px); } }
+}
+
+/* ---------- small laptops and tablets: the two buttons keep one row ---------- */
+@media (max-width: 1180px) and (min-width: 761px) {
+  .hero__card { --hero-pad: clamp(28px, 4cqw, 44px); }
+  .hero__split { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); }
+  .hero__btn { min-block-size: 48px; padding-inline: 22px; font-size: 16px; }
+  .hero__photo img { object-position: 62% 30%; }
+}
+
+/* ---------- phones: the panel stacks over the photograph ----------
+   The panel is kept short so the photograph's top lands well inside the first
+   screen: the figures leave (the Key Figures section carries them), and the
+   picture is drawn a quarter taller than its frame and cropped toward the
+   reception desk and the ISO CITY sign instead of bare ceiling. */
+@media (max-width: 760px) {
+  .hero { --hero-gutter: 12px; }
+  .hero__card { --nav-h: 60px; --hero-pad: 20px; }
+  body.page-home nav { background: #fff; }
+  body.page-home .nav-menu { gap: 6px; }
+  body.page-home .nav-logo img { block-size: 30px; }
+  .hero__split { grid-template-columns: minmax(0, 1fr); block-size: auto; border-radius: 24px; }
+  .hero__copy { padding: 26px 20px 0; }
+  .hero__main { padding-block: 0 24px; }
+  .hero__eyebrow { font-size: 12.5px; margin-block-end: 14px; }
+  .hero__title { font-size: clamp(56px, 16.5vw, 68px); margin-block-end: 14px; }
+  html[lang="ar"] .hero__card .hero__title { font-size: clamp(56px, 16.5vw, 68px); }
+  .hero__desc { font-size: 15.5px; line-height: 1.5; margin-block-end: 22px; }
+  .hero__actions { flex-direction: column; align-items: stretch; gap: 10px; }
+  .hero__btn { min-block-size: 48px; }
+  .hero__figures { display: none; }
+  .hero__photo { aspect-ratio: 4 / 3; }
+  .hero__photo img {
+    position: absolute;
+    inset-block-start: -12%;
+    inset-inline: 0;
+    block-size: 124%;
+    object-position: 64% 50%;
+    transform-origin: 64% 50%;
+  }
+  .hero__photo::after,
+  [dir="rtl"] .hero__photo::after,
+  .rtl-mode .hero__photo::after {
+    inset: 0;
+    inset-block-end: auto;
+    inline-size: 100%;
+    block-size: 28%;
+    background: linear-gradient(180deg, var(--hero-navy) 0%, rgba(15, 33, 55, .55) 42%, rgba(15, 33, 55, 0) 100%);
+  }
+}
+
+/* =========================================================
+   SFG GROUP BAND  -  the group's marks and its partners, under the hero
+   One small label between hairlines, then calm centred rows of equal
+   cells; Silver Wolf's white mark keeps its navy cell. Eleven marks
+   sit 6 + 5 (six 156px cells need 996px); in anything narrower the
+   cells keep their size and wrap 4 + 4 + 3 instead of shrinking. On phones the row
+   becomes a quiet marquee (the second, aria-hidden track in index.php
+   is its continuation), or a static swipeable row for visitors who
+   prefer reduced motion.
+   ========================================================= */
+.group-band {
+  background: #fff;
+  padding-block: clamp(36px, 4.2vw, 56px) clamp(44px, 5vw, 72px);
+}
+.group-band__inner {
+  max-inline-size: calc(var(--container-max) + var(--page-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+.group-band__frame { container-type: inline-size; }
+.group-band__label {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 22px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #5b6b80;
+}
+.group-band__label::before,
+.group-band__label::after { content: ''; flex: 1 1 0; block-size: 1px; background: #c3cfdd; }
+/* #e6ecf4 vanished on the home ground (#eef2f7); #c3cfdd reads as a line
+   and stays well lighter than the label (#5b6b80) */
+
+.group-band__row {
+  --gb-gap: 12px;
+  --pc-pill-w: 156px;
+  --pc-pill-h: 69px;
+  display: flex;
+  justify-content: center;
+}
+.group-band__track {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gb-gap);
+  max-inline-size: calc(6 * var(--pc-pill-w) + 5 * var(--gb-gap));
+}
+.group-band__track--dup { display: none; }
+/* narrower than a row of six: hold the cell size, wrap 4 + 4 + 3 */
+@container (max-width: 995px) {
+  .group-band__track { max-inline-size: calc(4 * var(--pc-pill-w) + 3 * var(--gb-gap)); }
+}
+
+/* ---- the cells ---- */
+.partner-pill {
+  flex: 0 0 var(--pc-pill-w);
+  inline-size: var(--pc-pill-w);
+  block-size: var(--pc-pill-h);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 1px solid #e6ecf4;
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+/* every cell answers the pointer the same way, linked or not */
+.partner-pill:hover { border-color: #c9d6e6; box-shadow: 0 10px 24px -16px rgba(15, 33, 55, .5); }
+.partner-pill:focus-visible { outline: 2px solid #0f2137; outline-offset: 2px; }
+
+/* One envelope for every logo: 62% of the pill's height, 78% of its width.
+   Wide marks hit the width limit first and stay short of 62% - that is the
+   intended behaviour, contain keeps every aspect ratio untouched.
+   --pl-h is the per-logo trim that brings ink coverage into the 12-22% band. */
+.partner-pill img {
+  inline-size: auto;
+  block-size: auto;
+  max-block-size: calc(var(--pc-pill-h) * var(--pl-h, .62));
+  max-inline-size: calc(var(--pc-pill-w) * var(--pl-w, .78));
+  object-fit: contain;
+}
+/* Per-mark trim, set from measured ink coverage rather than from geometry.
+   .62 / 78% is the envelope; these lift the sparser marks inside it.
+   pl-wide  ISO City, MENAQUAL - stopped by the 78% width first, so .62 is
+            never reached and the class just carries the envelope value
+   pl-xwide Conversion - the same, but its mark is short as well as wide and
+            read 11.6-12.5%; 84% of the pill width lifts it to 13-14%.
+            Silver Wolf (the white lockup: wolf head + three lines of type,
+            2.5:1) is width-bound the same way, so it takes the same 84%
+   pl-mid   ISO Education - height-bound, .62 read 10-12%, .70 reads 13-15%
+   pl-tall  Eqra Tech     - height-bound, .62 read 10.5%, .68 reads ~12.6%
+   pl-sparse Skylark - open line art; it cannot reach 12% inside the pill.
+            GlobalED and Global QTS (thin grey type, 2.5:1 and 1.9:1) take
+            it too: at .62 they read about half as dark as their neighbours
+   pl-full  B.R.C Art Line Factory - 4:1 and hairline type, width-bound;
+            90% of the pill width is as far as it can go
+   Cambridge (4.25:1, short) is width-bound like Conversion: pl-xwide */
+.partner-pill img.pl-wide   { --pl-h: .62; }
+.partner-pill img.pl-xwide  { --pl-h: .62; --pl-w: .84; }
+.partner-pill img.pl-mid    { --pl-h: .70; }
+.partner-pill img.pl-tall   { --pl-h: .68; }
+.partner-pill img.pl-sparse { --pl-h: .84; }
+.partner-pill img.pl-full   { --pl-h: .62; --pl-w: .90; }
+/* Silver Wolf: thin white line art AND a 2.5:1 lockup, lifted on both axes */
+.partner-pill img.pl-xwide.pl-sparse { --pl-h: .84; --pl-w: .84; }
+
+.partner-pill-dark { background: #0f2137; border: 1px solid #0f2137; }
+.partner-pill-dark img { opacity: .92; }
+
+/* ---- phones: a quiet marquee ---- */
+@media (max-width: 760px) {
+  .group-band__row {
+    --gb-gap: 10px;
+    --pc-pill-w: 140px;
+    --pc-pill-h: 62px;
+    justify-content: flex-start;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .group-band__track {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    max-inline-size: none;
+    padding-inline-end: var(--gb-gap);   /* the gap before the next copy of the row */
+    animation: gb-marquee 53s linear infinite;   /* 34s for seven marks; eleven at the same pace */
+  }
+  .group-band__track--dup { display: flex; }
+  [dir="rtl"] .group-band__track,
+  .rtl-mode .group-band__track { animation-name: gb-marquee-rtl; }
+  .group-band__row:hover .group-band__track,
+  .group-band__row:focus-within .group-band__track { animation-play-state: paused; }
+  @keyframes gb-marquee     { to { transform: translateX(-100%); } }
+  @keyframes gb-marquee-rtl { to { transform: translateX(100%); } }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .group-band__track { animation: none; }
+  .group-band__track--dup { display: none; }
+  .group-band__row { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .group-band__row::-webkit-scrollbar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__btn, .partner-pill, .partner-pill img { transition: none; }
+}
+
+
+/* =========================================================
+   PRODUCT CATEGORIES  -  title column + two tall cards + two wide
+   Laptops stays the hero on contrast alone: one dark card among
+   three light ones, so the hierarchy survives every breakpoint
+   where the cards become equal.
+
+   The two shapes carry their content differently on purpose. A TALL
+   card stacks - render over label, both centred. A WIDE card sets
+   them side by side, render at the reading end; stacking them would
+   leave the width doing nothing and the shape unjustified.
+
+   Token note: the hero's partners panel already owns a --pc-* set
+   (--pc-radius, --pc-pad, --pc-notch-h ...). These are declared on
+   .pc-card's children only, never at :root, so the two namespaces
+   cannot reach each other.
+   ========================================================= */
+
+.pg {
+  background: var(--surface-alt);
+  padding-block: clamp(48px, 5vw, 80px);
+}
+
+.pg__inner {
+  container-type: inline-size;
+  container-name: pgrid;
+  max-inline-size: calc(var(--container-max) + var(--page-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* One grid for the whole row, the title column included - so the four track
+   proportions are measured against the same free space. It sits INSIDE
+   .pg__inner rather than on it, because an element cannot query itself: read
+   from .pg__inner the 1.4cqw below would measure the viewport, not the
+   section. */
+.pg__layout {
+  --pg-gap: clamp(12px, 1.4cqw, 20px);
+  display: grid;
+  grid-template-columns: 0.62fr 0.62fr 1.35fr;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--pg-gap);
+  block-size: clamp(460px, 44cqw, 660px);
+}
+
+/* The heading and the tall pair share one band, so the pair can START below
+   the heading and still END on the grid's floor - the same floor the wide
+   pair lands on, which is what makes the four bottom edges one line rather
+   than three numbers that have to be kept in agreement. The nested track
+   list is 1fr 1fr, not subgrid: the two outer columns it spans are equal by
+   definition (0.62fr each) and the gap is the same variable, so the two
+   resolve to the same pair of widths. */
+.pg__stack {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  gap: var(--pg-gap);
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+/* ---------- the heading, sitting over the tall pair ----------
+   It owns the stack's first row, so the distance from its floor to the cards
+   IS --pg-gap - the same gap that separates every other pair in the section.
+   Two lines only: what the section is, and where the devices are made. */
+.pg__lede {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  align-self: center;
+  min-inline-size: 0;
+  text-align: start;
+}
+
+.pg__title {
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-size: clamp(2.2rem, 3.2cqw, 4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  color: #0f2137;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pg__origin {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  margin: clamp(12px, 1.2cqw, 20px) 0 0;
+  padding: 0;
+  border: 0;
+  font-size: clamp(0.95rem, 1cqw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #5b6b80;
+}
+/* The flag is sized to the CAP height of the line beside it, not to the font
+   size: an em box is taller than the letters, so a 1em flag reads as oversized
+   next to them. Rajdhani's cap height is .72em, and align-items:center puts
+   the two on a shared centre line rather than a shared baseline - a baseline
+   would hang the flag's box below the letters. */
+.pg__flag {
+  --pg-cap: .72em;
+  inline-size: calc(var(--pg-cap) * 1.5);
+  block-size: var(--pg-cap);
+  flex: 0 0 auto;
+  border-radius: 2px;
+  display: block;
+}
+
+/* ---------- placement ----------
+   The tall pair fill the stack's second row - that row is the 1fr, so they
+   run to the stack's floor whatever the heading above them costs. The wide
+   pair take one outer row each. Every card's bottom is therefore an edge of
+   the outer grid, and the four agree to the pixel without any card being
+   told a height. */
+.pg__cell--tablets { grid-column: 1; grid-row: 2; }
+.pg__cell--minipcs { grid-column: 2; grid-row: 2; }
+.pg__cell--laptops { grid-column: 3; grid-row: 1; }
+.pg__cell--edu     { grid-column: 3; grid-row: 2; }
+
+/* ---------- the card ---------- */
+.pc-card {
+  --pc-lift: 0px;
+  /* size, not inline-size: the image area is sized from the CARD's height
+     below, so cqh has to be available. The card's size always comes from its
+     grid area, never from its contents, so size containment costs nothing. */
+  container-type: size;
+  container-name: pcard;
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: visible;                 /* only the button relies on this */
+  text-decoration: none;
+  color: #0f2137;
+  transform: translateY(var(--pc-lift));
+  transition: transform 200ms ease;
+  border-radius: 18px;               /* the focus ring; matches the body's floor */
+}
+
+/* Every cq unit below is a share of the CARD, which is only true for its
+   descendants - a container does not query itself. */
+.pc-card > * {
+  --pc-radius:  clamp(18px, 2cqw, 30px);
+  /* The bite, then capped by its share of the card's width: at most 0.20 of a
+     tall card and 0.14 of a wide one. The cap is the binding term on the tall
+     pair, which are the narrowest cards in the section. */
+  --pc-notch:   min(clamp(46px, 4.2cqw, 62px), var(--pc-notch-max));
+  --pc-notch-r: clamp(12px, 1.3cqw, 18px);
+  /* Derived from the bite, not chosen independently - this is what puts the
+     disc dead centre in it. Centring means the disc reaches notch/2 past the
+     card's edge on each axis, so protrusion = (d - notch)/2; asking that to be
+     0.14d fixes d at notch/0.72 exactly. */
+  --pc-go-d:    calc(var(--pc-notch) / 0.72);
+  --pc-pad:     clamp(14px, 1.5cqw, 22px);
+  /* the smallest gap any render may leave to a card edge */
+  --pc-edge:    clamp(10px, 1.2cqw, 18px);
+  /* Held unitless as well as as a percentage: the wide cards have to divide
+     by it to work out how much area a render of this fill can be given
+     before it reaches the bite. Coverage inside the image area is fill
+     squared, so .87 is 75.7%. */
+  --pc-fill-n:  .87;
+  --pc-fill:    calc(var(--pc-fill-n) * 100%);
+}
+.pc-card--tall > * { --pc-notch-max: 20cqw; }
+.pc-card--wide > * { --pc-notch-max: 14cqw; }
+
+/* ---------- the body ---------- */
+.pc-card__body {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;                  /* this is what protects the corners */
+  border-radius: var(--pc-radius);
+  background: linear-gradient(160deg, #f2f6fc 0%, #e8eff9 100%);
+  border: 1px solid #e9eef5;
+  display: grid;
+  padding: 0;
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+
+  /* The bite sits ON the bottom inline-end corner - the path starts at the
+     card's own edges, so there is no gap between it and the corner. Three
+     corners to round: two convex where it meets the card's edges, one CONCAVE
+     at its inner corner, which is the sharpest point in the section and gets
+     the same radius rather than a tighter one. The concave turn reverses the
+     sweep: ccw among cw. */
+  clip-path: shape(
+    from var(--pc-radius) 0,
+    line to calc(100% - var(--pc-radius)) 0,
+    arc to 100% var(--pc-radius) of var(--pc-radius) cw,
+    line to 100% calc(100% - var(--pc-notch) - var(--pc-notch-r)),
+    arc to calc(100% - var(--pc-notch-r)) calc(100% - var(--pc-notch))
+      of var(--pc-notch-r) cw,
+    line to calc(100% - var(--pc-notch) + var(--pc-notch-r)) calc(100% - var(--pc-notch)),
+    arc to calc(100% - var(--pc-notch)) calc(100% - var(--pc-notch) + var(--pc-notch-r))
+      of var(--pc-notch-r) ccw,
+    line to calc(100% - var(--pc-notch)) calc(100% - var(--pc-notch-r)),
+    arc to calc(100% - var(--pc-notch) - var(--pc-notch-r)) 100%
+      of var(--pc-notch-r) cw,
+    line to var(--pc-radius) 100%,
+    arc to 0 calc(100% - var(--pc-radius)) of var(--pc-radius) cw,
+    line to 0 var(--pc-radius),
+    arc to var(--pc-radius) 0 of var(--pc-radius) cw,
+    close
+  );
+}
+
+/* RTL: the bite moves to the bottom-left. Written out mirrored - scaleX(-1)
+   would flip the card's ground and its text with it. Every sweep flips too. */
+[dir="rtl"] .pc-card__body,
+.rtl-mode .pc-card__body {
+  clip-path: shape(
+    from calc(100% - var(--pc-radius)) 0,
+    line to var(--pc-radius) 0,
+    arc to 0 var(--pc-radius) of var(--pc-radius) ccw,
+    line to 0 calc(100% - var(--pc-notch) - var(--pc-notch-r)),
+    arc to var(--pc-notch-r) calc(100% - var(--pc-notch))
+      of var(--pc-notch-r) ccw,
+    line to calc(var(--pc-notch) - var(--pc-notch-r)) calc(100% - var(--pc-notch)),
+    arc to var(--pc-notch) calc(100% - var(--pc-notch) + var(--pc-notch-r))
+      of var(--pc-notch-r) cw,
+    line to var(--pc-notch) calc(100% - var(--pc-notch-r)),
+    arc to calc(var(--pc-notch) + var(--pc-notch-r)) 100%
+      of var(--pc-notch-r) ccw,
+    line to calc(100% - var(--pc-radius)) 100%,
+    arc to 100% calc(100% - var(--pc-radius)) of var(--pc-radius) ccw,
+    line to 100% var(--pc-radius),
+    arc to calc(100% - var(--pc-radius)) 0 of var(--pc-radius) ccw,
+    close
+  );
+}
+
+.pc-card--hero .pc-card__body {
+  background: linear-gradient(135deg, #071b2c 0%, #0f233d 35%, #12355d 100%);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  color: #ffffff;
+}
+
+/* Hero card pseudo-elements for dark blue glow & skewed geometry */
+.pg__cell--laptops .pc-card__body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(10, 132, 255, 0.38),
+      transparent 45%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03),
+      rgba(255, 255, 255, 0)
+    );
+  pointer-events: none;
+  transition: opacity 300ms ease, background 300ms ease;
+}
+
+.pg__cell--laptops .pc-card__body::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -6%;
+  inset-block-start: 0;
+  inline-size: 48%;
+  block-size: 100%;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.12);
+  transform: skewX(-12deg);
+  transform-origin: top right;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+[dir="rtl"] .pg__cell--laptops .pc-card__body::after,
+.rtl-mode .pg__cell--laptops .pc-card__body::after {
+  transform: skewX(12deg);
+  transform-origin: top left;
+}
+
+.pg__cell--laptops .pc-card__text,
+.pg__cell--laptops .pc-card__media {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- TALL: render over label ----------
+   The band is a SHARE of the card, not a size read off the render. That is
+   what puts the two tall cards' labels on one line: their renders have
+   different proportions (1.85 against 1.35), so a content-sized band made
+   the taller render push its label down and the two cards read as
+   misaligned even though their boxes were identical to the pixel. A fixed
+   64/36 split has both labels start at the same offset from the card's top,
+   whatever is inside the band. The render centres in the band; the label
+   starts at the top of what is left, which is what spreads the spare height
+   evenly. Centring the label too would have collected the slack from BOTH
+   rows into the single gap between render and label - the largest void in
+   the card, and the one a reader notices. */
+.pc-card--tall .pc-card__body { grid-template-rows: 64% 1fr; }
+.pc-card--tall .pc-card__text {
+  grid-row: 2;
+  align-self: start;
+  padding-inline: clamp(14px, 1.6cqw, 22px);
+}
+
+/* ---------- WIDE: label at the reading start, render at the end ---------- */
+.pc-card--wide .pc-card__body { grid-template-columns: 1fr auto; align-items: center; }
+.pc-card--wide .pc-card__text {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  padding-inline-start: var(--pc-pad);
+  padding-inline-end: clamp(8px, 1cqw, 14px);
+}
+.pc-card--wide .pc-card__media { grid-column: 2; grid-row: 1; }
+
+/* ---------- the image area ----------
+   The area carries the RENDER's own proportions, so a render that fills it to
+   --pc-fill on one axis fills it to --pc-fill on both: coverage is then simply
+   fill squared, identical on all four cards whatever shape the card is. The
+   area is then sized to the largest that fits its region - width-bound or
+   height-bound, whichever bites first. */
+.pc-card__media {
+  position: relative;
+  aspect-ratio: var(--pc-ar);
+  margin: auto;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.pc-card--tall .pc-card__media {
+  grid-row: 1;
+  inline-size: min(calc(100% - var(--pc-edge) * 2), calc(64cqh * var(--pc-ar)));
+}
+/* The wide cards keep the render clear of the bite by ending above it. The
+   allowance is divided by the fill because the render is only that share of
+   the area it is given, and the area is centred in the card: asking the
+   RENDER's bottom to stop --pc-edge short of the bite is what fixes the
+   area's height, not the other way round. */
+.pc-card--wide .pc-card__media {
+  --pc-clear: calc((100cqh - var(--pc-notch) * 2) / var(--pc-fill-n));
+  inline-size: min(calc(46cqw / var(--pc-fill-n)), calc(var(--pc-clear) * var(--pc-ar)));
+  margin-inline-end: var(--pc-edge);
+}
+
+.pg__cell--laptops .pc-card__media { --pc-ar: 1.4258; }
+.pg__cell--tablets .pc-card__media { --pc-ar: 1.8512; }
+.pg__cell--minipcs .pc-card__media { --pc-ar: 1.3466; }
+.pg__cell--edu     .pc-card__media { --pc-ar: 1.4438; }
+
+.pc-card__media img {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  inline-size: 100%;
+  block-size: var(--pc-fill, 80%);
+  object-fit: contain;               /* never cover: cover would crop a device */
+  object-position: 50% 50%;
+  filter: drop-shadow(0 14px 20px rgba(8, 25, 45, .24));
+  transition: transform 350ms cubic-bezier(.2, .8, .2, 1);
+}
+.pc-card--hero .pc-card__media img {
+  block-size: 88%;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.45)) drop-shadow(0 4px 12px rgba(10, 132, 255, 0.25));
+  transition: transform 350ms cubic-bezier(.2, .8, .2, 1), filter 350ms ease;
+}
+
+/* ---------- text ----------
+   One alignment for all four cards: the reading start. The tall pair used to
+   centre theirs, which set them against the wide pair for no reason a reader
+   could see. text-align:start and align-items:flex-start are both logical, so
+   RTL turns them over without a second rule. */
+.pc-card__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+  gap: clamp(6px, 0.7cqw, 10px);
+  min-inline-size: 0;
+  padding-block-end: var(--pc-pad);
+}
+.pc-card--wide .pc-card__text { padding-block-end: 0; }
+
+.pc-card__name {
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-size: clamp(1.3rem, 1.5cqw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  color: inherit;
+}
+.pc-card--hero .pc-card__name {
+  font-size: clamp(1.5rem, 1.75cqw, 2.1rem);
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.pc-card__desc {
+  font-size: clamp(.78rem, .8cqw, .9rem);
+  line-height: 1.45;
+  color: #5b6b80;                    /* 4.7:1 on the gradient's dark end */
+}
+.pc-card--hero .pc-card__desc {
+  color: rgba(226, 232, 240, 0.85);  /* >7:1 WCAG AA contrast ratio */
+  line-height: 1.5;
+}
+
+/* ---------- the arrow, concentric with the bite ----------
+   Both are measured from the card's bottom inline-end corner and both are
+   written in terms of --pc-notch, so the disc's centre and the bite's centre
+   are the same point by construction - not by two numbers that have to be
+   kept in step. The inset is negative because the disc is wider than the bite;
+   that overhang IS the 14%. */
+.pc-card__go {
+  position: absolute;
+  z-index: 2;
+  inline-size: var(--pc-go-d);
+  block-size: var(--pc-go-d);
+  inset-block-end: calc((var(--pc-notch) - var(--pc-go-d)) / 2);
+  inset-inline-end: calc((var(--pc-notch) - var(--pc-go-d)) / 2);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  color: #0f2137;
+  /* A drawn edge and a shadow with more reach: on the light cards' own pale
+     ground a white disc with a #e9eef5 hairline had nothing to sit against,
+     so three of the four buttons dissolved and only the blue one read as a
+     control. The four are meant to be one family. */
+  border: 1px solid #dbe4f0;
+  box-shadow: 0 6px 18px -8px rgba(8, 25, 45, .35);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+/* the hero's button is already the one that reads - it keeps what it had */
+.pc-card--hero .pc-card__go {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 18px rgba(7, 27, 44, 0.45);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 250ms cubic-bezier(.2, .8, .2, 1), box-shadow 250ms ease;
+}
+
+.pc-card__go svg { inline-size: 38%; block-size: 38%; display: block; }
+
+/* The glyph points up and out; under RTL "out" is the other way. Only the icon
+   turns - the button has already moved corners by logical property. */
+[dir="rtl"] .pc-card__go svg,
+.rtl-mode .pc-card__go svg { transform: scaleX(-1); }
+
+/* ---------- states ---------- */
+.pc-card:hover { --pc-lift: -4px; }
+.pg .pc-card:hover .pc-card__media img { transform: translateY(-8px) scale(1.08); }
+.pg .pg__cell--laptops:hover .pc-card__media img {
+  transform: translateY(-6px) scale(1.05);
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.52)) drop-shadow(0 6px 16px rgba(10, 132, 255, 0.38));
+}
+.pc-card:hover .pc-card__body {
+  box-shadow: 0 14px 30px -18px rgba(8, 25, 45, .4);
+  border-color: #cfdcec;
+}
+.pc-card--hero:hover .pc-card__body {
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 18px 40px -12px rgba(7, 27, 44, 0.65), 0 0 25px rgba(37, 99, 235, 0.22);
+}
+.pg__cell--laptops:hover .pc-card__body::before {
+  background:
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(10, 132, 255, 0.52),
+      transparent 48%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0)
+    );
+}
+.pc-card:hover .pc-card__go { background: #3b82f6; color: #ffffff; border-color: transparent; }
+.pc-card--hero:hover .pc-card__go {
+  background: #2563eb;
+  transform: translate(3px, -3px);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
+}
+
+[dir="rtl"] .pc-card--hero:hover .pc-card__go,
+.rtl-mode .pc-card--hero:hover .pc-card__go {
+  transform: translate(-3px, -3px);
+}
+
+.pc-card:focus-visible { outline: 2px solid #3b82f6; outline-offset: 3px; }
+
+/* ---------- no shape() support (Firefox today) ---------- */
+@supports not (clip-path: shape(from 0 0, line to 100% 0)) {
+  .pc-card__body,
+  [dir="rtl"] .pc-card__body,
+  .rtl-mode .pc-card__body { clip-path: none; }
+  .pc-card__go {
+    inset-block-end: calc(var(--pc-notch) * .12);
+    inset-inline-end: calc(var(--pc-notch) * .12);
+  }
+}
+
+/* ---------- responsive ---------- */
+
+/* 900-1199: the title stands above; the two tall cards sit side by side in one
+   row and the two wide ones stack under them. */
+@media (max-width: 1199px) {
+  .pg__layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    block-size: auto;
+  }
+  /* the band stops being a band: one grid and one flow, so the heading can
+     span the full width and the cards can be ordered freely under it */
+  .pg__stack { display: contents; }
+  .pg__lede    { grid-column: 1 / 3; grid-row: 1; }
+  .pg__cell--tablets { grid-column: 1; grid-row: 2; }
+  .pg__cell--minipcs { grid-column: 2; grid-row: 2; }
+  .pg__cell--laptops { grid-column: 1 / 3; grid-row: 3; }
+  .pg__cell--edu     { grid-column: 1 / 3; grid-row: 4; }
+  .pc-card--tall { aspect-ratio: .78; }
+  .pc-card--wide { aspect-ratio: 2.5; }
+}
+
+/* Single column: heading, then Laptops, Tablets, Mini PCs, Edu screens. The
+   rows are written out because the heading and the tall pair come out of the
+   stack and so precede Laptops in the source. */
+@media (max-width: 699px) {
+  .pg__layout { grid-template-columns: 1fr; grid-template-rows: none; }
+  .pg__lede,
+  .pg__cell--tablets, .pg__cell--minipcs,
+  .pg__cell--laptops, .pg__cell--edu { grid-column: 1; }
+  .pg__lede          { grid-row: 1; }
+  .pg__cell--laptops { grid-row: 2; }
+  .pg__cell--tablets { grid-row: 3; }
+  .pg__cell--minipcs { grid-row: 4; }
+  .pg__cell--edu     { grid-row: 5; }
+  .pc-card--tall { aspect-ratio: 1.05; }
+  /* 1.35, not the 1.6 this card used to carry: stacked, a wide card has to
+     hold the same 64% band as everything else PLUS a two-line description
+     under the larger name, and at 1.6 the last line fell through the floor.
+     This is the only card measurement that moved; the desktop grid is
+     untouched. */
+  .pc-card--wide { aspect-ratio: 1.35; }
+  /* too narrow to hold a render beside the label, so the wide pair stack too -
+     on the tall pair's terms, band and alignment alike, so all four cards read
+     the same way once they are in one column */
+  .pc-card--wide .pc-card__body { grid-template-columns: 1fr; grid-template-rows: 64% 1fr; }
+  .pc-card--wide .pc-card__media {
+    grid-column: 1; grid-row: 1;
+    inline-size: min(calc(100% - var(--pc-edge) * 2), calc(64cqh * var(--pc-ar)));
+    margin-inline: auto;
+  }
+  .pc-card--wide .pc-card__text {
+    grid-column: 1; grid-row: 2;
+    align-self: start;
+    padding-inline: clamp(14px, 1.6cqw, 22px); padding-block-end: var(--pc-pad);
+  }
+}
+
+/* Colour still answers the pointer; only the movement goes. */
+@media (prefers-reduced-motion: reduce) {
+  .pc-card { transition: none; }
+  .pc-card:hover { --pc-lift: 0px; }
+  .pc-card__media img { transition: none; }
+  .pg .pc-card:hover .pc-card__media img { transform: none; }
+}
+
+/* ---------- the feature row ----------
+   One card on the band's full width, on the same gap. The All-in-one card
+   carries the section's only real photograph, so on the desktop band it is
+   photo-forward: the label sits at the reading start, the photograph fills
+   the end 46% of the body edge to edge and is cut by the same bite as every
+   other card, with the arrow riding over its corner. Below 1200px the card
+   is a plain wide card on the same terms as Laptops and Edu screens above
+   it, and in a single column it stacks like the rest. */
+.pg__more {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(12px, 1.4cqw, 20px);
+  margin-block-start: clamp(12px, 1.4cqw, 20px);
+}
+.pg__more .pc-card--wide { aspect-ratio: 2.5; }
+.pg__cell--aio .pc-card__media { --pc-ar: 1.3595; }
+/* a photograph, not a cut-out render: it fills its area and takes corners */
+.pg__more .pc-card__media img { object-fit: cover; border-radius: 14px; }
+
+@media (min-width: 1200px) {
+  .pg__more .pc-card--wide { aspect-ratio: 3.5; }
+  .pg__more .pc-card__body { grid-template-columns: 1fr 46%; }
+  .pg__more .pc-card__text {
+    padding-inline-start: clamp(22px, 2.4cqw, 40px);
+    padding-inline-end: clamp(16px, 2cqw, 32px);
+    max-inline-size: 38ch;
+  }
+  .pg__more .pc-card__name { font-size: clamp(1.5rem, 1.75cqw, 2.1rem); }
+  .pg__more .pc-card__desc { font-size: clamp(.85rem, .9cqw, 1rem); }
+  /* the photograph's box is the whole end column: no margin, no fixed ratio */
+  .pg__more .pc-card__media {
+    inline-size: 100%;
+    block-size: 100%;
+    aspect-ratio: auto;
+    margin: 0;
+    overflow: hidden;
+  }
+  .pg__more .pc-card__media img {
+    inset: 0;
+    translate: none;
+    inline-size: 100%;
+    block-size: 100%;
+    object-position: 50% 42%;
+    border-radius: 0;
+    filter: none;
+  }
+  /* the photograph's start edge dissolves into the card's own ground, so the
+     two halves read as one card rather than a picture pasted on a panel.
+     The card is the dark hero treatment now (the user's call, 2026-12-06:
+     "like the Laptops card"), and its ground is a diagonal gradient that no
+     single painted colour can meet along the whole seam - so the photograph
+     is MASKED to transparent at its start edge instead, and whatever the
+     ground is at that point shows through: a seamless join by construction. */
+  .pg__more .pc-card__media img {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%);
+    mask-image: linear-gradient(to right, transparent 0, #000 16%);
+  }
+  [dir="rtl"] .pg__more .pc-card__media img,
+  .rtl-mode .pg__more .pc-card__media img {
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 16%);
+    mask-image: linear-gradient(to left, transparent 0, #000 16%);
+  }
+  /* a cover photograph zooms in place; the lift that suits a floating render
+     would only push it out of its box */
+  .pg .pg__more .pc-card:hover .pc-card__media img { transform: scale(1.04); }
+}
+
+@media (max-width: 699px) {
+  /* stacked, on the band's wide pair's terms */
+  .pg__more .pc-card--wide { aspect-ratio: 1.35; }
+}
+
+/* =========================================================
+   OUR STORY  -  two cards, one real gap, one notch used three times
+
+   The composition is two independent cards of identical height
+   separated by a true gap - nothing interlocks. What ties them
+   together is that the SAME notch is cut three times:
+
+     (1) the text card's top INNER corner, holding the section
+         title in the page-white it opens,
+     (2) the photograph's top INNER corner, empty, facing (1)
+         across the gap so the pair reads as one gesture,
+     (3) the photograph's bottom OUTER corner, holding the group
+         line - the same notch turned upside down and end for end.
+
+   The notch is the hero partners card's construction: an edge on
+   two levels, the step taken by a symmetric S with a horizontal
+   tangent at BOTH ends, and the far corner turned through an arc.
+   All three read --os-notch-h, --os-notch-curve and
+   --os-notch-edge, so their descents are the same curve to the
+   pixel. Only the WIDTH differs, and each width is the sum of
+   what that notch has to hold:
+
+       lead + content + clear + curve
+
+   which is why the clearance between type and descent is exactly
+   --os-notch-clear everywhere, by construction rather than by
+   measurement. The height is set by the tallest of the three
+   contents - the group block at (3) - and the other two inherit
+   it; that is the one place the three are not free.
+
+   (2) and (3) are two passages of ONE path on the photograph.
+
+   Every dimension is a share of the section's own content box
+   (cqw), never a percentage: a percentage in a custom property is
+   re-resolved against whatever box reads it, which is what once
+   collapsed the title's own box to 7.6px - a single glyph. Widths
+   here are therefore built up from their parts and never derived
+   by subtracting from a capped total.
+
+   RTL is written out as explicitly mirrored paths: scaleX(-1)
+   would flip the photograph and the type with it.
+   ========================================================= */
+
+.os {
+  /* all three notches show this colour, so it must be the page's own */
+  background: #ffffff;
+  padding-block: clamp(28px, 4vw, 56px);
+  overflow-x: clip;
+
+  /* the one decision the two card treatments differ on */
+  --os-card-bg: #0f2137;
+  --os-card-ink: #ffffff;
+}
+
+/* the light treatment of the same card */
+.os--light {
+  --os-card-bg: #eef3fb;
+  --os-card-ink: #0f2137;
+}
+
+/* cqw for everything below is this box's width, gutters excluded */
+.os__inner {
+  container-type: inline-size;
+  container-name: osec;
+  max-inline-size: calc(var(--container-max) + var(--page-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.os__stage {
+  --os-radius: clamp(28px, 3.2cqw, 52px);
+  --os-gap:    clamp(16px, 1.8cqw, 28px);
+
+  /* ---- the notch, once ----
+     1.6 is the partners card's own curve-to-height ratio, and it is what
+     makes the step read as one gesture rather than a ramp. The height is
+     driven by (3): the group block runs 66px at 1440 and 64px at its floor,
+     and the brief asks for 14px of air above and below it. The block is
+     centred, but its two type sizes carry different leading, so the ink sits
+     a shade high in its own box - measured, the band needs 96 rather than the
+     94 the arithmetic alone suggests. */
+  --os-notch-h:     clamp(96px, 8.1cqw, 104px);
+  --os-notch-curve: calc(var(--os-notch-h) * 1.6);
+  --os-notch-edge:  var(--os-radius);
+  --os-notch-lead:  clamp(20px, 2.4cqw, 40px);
+  --os-notch-clear: 16px;
+
+  /* ---- what each notch carries, measured ---- */
+  /* "Our Story" sets 3.865em in Rajdhani 700; 4.15 leaves 5px of slack at
+     the top of the clamp, and the notch widens with it rather than the type
+     sliding under the descent. */
+  --os-title-fs: clamp(1.4rem, 1.8cqw, 2.4rem);
+  --os-title-w:  calc(var(--os-title-fs) * 4.15);
+
+  --os-grp-fs:   clamp(1rem, 1.15cqw, 1.35rem);
+  --os-line-fs:  clamp(0.85rem, 0.92cqw, 1.05rem);
+  /* 14em of the smaller size is the width at which "Real facilities. Real
+     products." (13.34em) takes one line and "Real partnerships." the next */
+  --os-group-w:  calc(var(--os-line-fs) * 14);
+
+  /* ---- the three widths: the same sum, three contents ---- */
+  --os-notch-w-title: calc(var(--os-notch-lead) + var(--os-title-w)
+                         + var(--os-notch-clear) + var(--os-notch-curve));
+  --os-notch-w-foot:  calc(var(--os-notch-lead) + var(--os-group-w)
+                         + var(--os-notch-clear) + var(--os-notch-curve));
+  /* (2) carries nothing, so nothing forces a width of its own - and the one
+     thing that could have, the glass dome falling inside it, does not: the
+     dome's leading edge is still clear at this width. So it takes (1)'s, and
+     the two face each other across the gap as true mirrors. */
+  --os-notch-w-head:  var(--os-notch-w-title);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* the heading's own row, then ONE row for the cards, so both cards are
+     that row's height and cannot differ */
+  grid-template-rows: auto minmax(clamp(470px, 45cqw, 620px), auto);
+  column-gap: var(--os-gap);
+}
+
+/* placed rather than auto-flowed: the heading owns row 1, the cards row 2 */
+.os__card  { grid-row: 2; grid-column: 1; }
+.os__media { grid-row: 2; grid-column: 2; }
+
+/* ---------- the title, above the cards ----------
+   "Our Story" stands on its own row over the pair, flush with the text
+   card's start edge - the user's call (2026-12-06), after two placements
+   inside notch (1) read as a word adrift in a white pocket. Notch (1) is
+   now cut for its own sake: it answers notch (2) across the gap, and the
+   pair of empty openings is what makes the two cards one gesture. The
+   heading is still a child of the STAGE, which is what lets it be a row
+   of the same grid at every width. */
+.os__tab {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  align-self: end;
+  justify-self: start;
+  position: relative;
+  z-index: 4;
+  inline-size: auto;
+  block-size: auto;
+  margin-block: 0 clamp(14px, 1.8cqw, 26px);
+  margin-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.os__tab-text {
+  display: block;
+  white-space: nowrap;
+  text-align: start;
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-size: var(--os-title-fs);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .005em;
+  color: #0f2137;
+}
+
+/* =========================================================
+   the text card  -  notch (1) at its top inner corner
+   ========================================================= */
+.os__card {
+  position: relative;
+  z-index: 3;
+  background: var(--os-card-bg);
+  color: var(--os-card-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;          /* the stack is centred in the card */
+  align-items: flex-start;
+  gap: clamp(14px, 1.5cqw, 22px);
+  padding-inline: clamp(28px, 3.4cqw, 64px);
+  /* the notch eats the top inner corner across half the card's width, so
+     the copy starts below it rather than beside it */
+  padding-block: calc(var(--os-notch-h) + clamp(12px, 1.4cqw, 24px))
+                 clamp(28px, 3.4cqw, 56px);
+
+  clip-path: shape(
+    from var(--os-radius) 0,
+    /* the top edge, then the step DOWN into notch (1) */
+    line to calc(100% - var(--os-notch-w-title)) 0,
+    curve to calc(100% - var(--os-notch-w-title) + var(--os-notch-curve)) var(--os-notch-h)
+      with calc(100% - var(--os-notch-w-title) + var(--os-notch-curve) / 2) 0
+         / calc(100% - var(--os-notch-w-title) + var(--os-notch-curve) / 2) var(--os-notch-h),
+    line to calc(100% - var(--os-notch-edge)) var(--os-notch-h),
+    arc to 100% calc(var(--os-notch-h) + var(--os-notch-edge)) of var(--os-notch-edge) cw,
+    /* the three plain corners */
+    line to 100% calc(100% - var(--os-radius)),
+    arc to calc(100% - var(--os-radius)) 100% of var(--os-radius) cw,
+    line to var(--os-radius) 100%,
+    arc to 0 calc(100% - var(--os-radius)) of var(--os-radius) cw,
+    line to 0 var(--os-radius),
+    arc to var(--os-radius) 0 of var(--os-radius) cw,
+    close
+  );
+}
+
+[dir="rtl"] .os__card,
+.rtl-mode .os__card {
+  clip-path: shape(
+    from calc(100% - var(--os-radius)) 0,
+    line to var(--os-notch-w-title) 0,
+    curve to calc(var(--os-notch-w-title) - var(--os-notch-curve)) var(--os-notch-h)
+      with calc(var(--os-notch-w-title) - var(--os-notch-curve) / 2) 0
+         / calc(var(--os-notch-w-title) - var(--os-notch-curve) / 2) var(--os-notch-h),
+    line to var(--os-notch-edge) var(--os-notch-h),
+    arc to 0 calc(var(--os-notch-h) + var(--os-notch-edge)) of var(--os-notch-edge) ccw,
+    line to 0 calc(100% - var(--os-radius)),
+    arc to var(--os-radius) 100% of var(--os-radius) ccw,
+    line to calc(100% - var(--os-radius)) 100%,
+    arc to 100% calc(100% - var(--os-radius)) of var(--os-radius) ccw,
+    line to 100% var(--os-radius),
+    arc to calc(100% - var(--os-radius)) 0 of var(--os-radius) ccw,
+    close
+  );
+}
+
+.os__title {
+  margin: 0;
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-size: clamp(2.2rem, 3.4cqw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.005em;
+  color: var(--os-card-ink);
+  max-inline-size: 11em;
+}
+
+/* An underline, not a filled box: a box breaks across a line wrap into
+   two ragged rectangles, and in Arabic it collides with the descenders.
+   A decoration wraps with the text and does neither. */
+.os__mark {
+  background: none;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .14em;
+  text-decoration-skip-ink: none;
+}
+
+.os__btn {
+  align-self: start;
+  margin-block-start: clamp(24px, 2.6cqw, 40px);
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  background: var(--os-card-ink);
+  color: var(--os-card-bg);
+  border-radius: 999px;
+  padding: .78em 1.6em;
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-size: clamp(0.95rem, 1.1cqw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-decoration: none;
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+.os__btn svg { inline-size: 1.05em; block-size: 1.05em; flex: 0 0 auto; }
+.os__btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(8, 25, 45, .28); }
+.os__btn:focus-visible { outline: 2px solid #3b82f6; outline-offset: 3px; }
+
+/* =========================================================
+   the photograph card  -  notches (2) and (3), one path
+   ========================================================= */
+.os__media {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+/* ---------- the photograph's own box ----------
+   Everything placed as a share of the picture lives in here, and this box
+   is the whole card, so every badge percentage means what it has always
+   meant. The badges are laid out against it but not clipped by it - the
+   clip is on the IMG. */
+.os__frame {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.os__img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 55% 35%;
+  display: block;
+  background: #dbe6f2;
+
+  /* ONE path. Reading clockwise from the crest of notch (2): across the top,
+     down the outer edge, into notch (3) - the same shape turned upside down
+     and end for end - along the foot, and back up into (2). */
+  clip-path: shape(
+    from var(--os-notch-w-head) 0,
+    line to calc(100% - var(--os-radius)) 0,
+    arc to 100% var(--os-radius) of var(--os-radius) cw,
+    /* (3): the arc at the outer corner, the flat roof, then the step DOWN */
+    line to 100% calc(100% - var(--os-notch-h) - var(--os-notch-edge)),
+    arc to calc(100% - var(--os-notch-edge)) calc(100% - var(--os-notch-h)) of var(--os-notch-edge) cw,
+    line to calc(100% - var(--os-notch-w-foot) + var(--os-notch-curve)) calc(100% - var(--os-notch-h)),
+    curve to calc(100% - var(--os-notch-w-foot)) 100%
+      with calc(100% - var(--os-notch-w-foot) + var(--os-notch-curve) / 2) calc(100% - var(--os-notch-h))
+         / calc(100% - var(--os-notch-w-foot) + var(--os-notch-curve) / 2) 100%,
+    line to var(--os-radius) 100%,
+    arc to 0 calc(100% - var(--os-radius)) of var(--os-radius) cw,
+    /* (2): up the inner edge, its arc, its flat floor, then the step UP */
+    line to 0 calc(var(--os-notch-h) + var(--os-notch-edge)),
+    arc to var(--os-notch-edge) var(--os-notch-h) of var(--os-notch-edge) cw,
+    line to calc(var(--os-notch-w-head) - var(--os-notch-curve)) var(--os-notch-h),
+    curve to var(--os-notch-w-head) 0
+      with calc(var(--os-notch-w-head) - var(--os-notch-curve) / 2) var(--os-notch-h)
+         / calc(var(--os-notch-w-head) - var(--os-notch-curve) / 2) 0,
+    close
+  );
+}
+
+[dir="rtl"] .os__img,
+.rtl-mode .os__img {
+  object-position: 45% 35%;
+  clip-path: shape(
+    from calc(100% - var(--os-notch-w-head)) 0,
+    line to var(--os-radius) 0,
+    arc to 0 var(--os-radius) of var(--os-radius) ccw,
+    line to 0 calc(100% - var(--os-notch-h) - var(--os-notch-edge)),
+    arc to var(--os-notch-edge) calc(100% - var(--os-notch-h)) of var(--os-notch-edge) ccw,
+    line to calc(var(--os-notch-w-foot) - var(--os-notch-curve)) calc(100% - var(--os-notch-h)),
+    curve to var(--os-notch-w-foot) 100%
+      with calc(var(--os-notch-w-foot) - var(--os-notch-curve) / 2) calc(100% - var(--os-notch-h))
+         / calc(var(--os-notch-w-foot) - var(--os-notch-curve) / 2) 100%,
+    line to calc(100% - var(--os-radius)) 100%,
+    arc to 100% calc(100% - var(--os-radius)) of var(--os-radius) ccw,
+    line to 100% calc(var(--os-notch-h) + var(--os-notch-edge)),
+    arc to calc(100% - var(--os-notch-edge)) var(--os-notch-h) of var(--os-notch-edge) ccw,
+    line to calc(100% - var(--os-notch-w-head) + var(--os-notch-curve)) var(--os-notch-h),
+    curve to calc(100% - var(--os-notch-w-head)) 0
+      with calc(100% - var(--os-notch-w-head) + var(--os-notch-curve) / 2) var(--os-notch-h)
+         / calc(100% - var(--os-notch-w-head) + var(--os-notch-curve) / 2) 0,
+    close
+  );
+}
+
+/* ---------- the group line, in notch (3) ----------
+   The notch is a rectangle with one curved end, not a wedge, so the block
+   sits in it squarely: centred in the band, one lead inside the outer edge,
+   and one clear in front of the descent at EVERY line rather than only at
+   the bottom one. */
+.os__group {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: 0;
+  inset-inline-end: var(--os-notch-lead);
+  inline-size: var(--os-group-w);
+  block-size: var(--os-notch-h);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 0.5cqw, 8px);
+  margin: 0;
+  text-align: end;
+}
+
+.os__group-title {
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-size: var(--os-grp-fs);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .005em;
+  color: #0f2137;
+}
+
+.os__group-line {
+  font-family: 'Exo 2', system-ui, sans-serif;
+  font-size: var(--os-line-fs);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #5b6b80;
+}
+
+/* =========================================================
+   the badges
+   Capsules, untilted, each one led by its own line icon.
+   ========================================================= */
+.os-badge {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-size: clamp(0.95rem, 1.05cqw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 20px -10px rgba(8, 25, 45, .5);
+}
+.os-badge__icon { inline-size: 1.25em; block-size: 1.25em; flex: 0 0 auto; }
+.os-badge__num  { font-weight: 700; font-size: 1.1em; }
+
+.os-badge--blue  { background: #2563eb; color: #ffffff; }
+.os-badge--light { background: #ffffff; color: #0f2137; }
+
+.os-badge--pill {
+  border-radius: 999px;
+  padding: clamp(10px, 1.1cqw, 16px) clamp(16px, 1.7cqw, 26px);
+}
+
+/* the one round sticker: icon over label */
+.os-badge--circle {
+  inline-size: clamp(88px, 9cqw, 124px);
+  block-size: clamp(88px, 9cqw, 124px);
+  border-radius: 50%;
+  flex-direction: column;
+  justify-content: center;
+  gap: .2em;
+  padding: .5em;
+  white-space: normal;
+  text-align: center;
+  font-size: clamp(0.8rem, 0.9cqw, 1rem);
+}
+.os-badge--circle .os-badge__icon { inline-size: 1.55em; block-size: 1.55em; }
+
+/* align-items: center sizes a column child to its content, so the label would
+   never wrap inside a stacked badge - it needs a width of its own. The round
+   one gets less than the full inner width on purpose: at the top of the font
+   clamp "Al-Fuheis, Jordan" just fits on one line and then touches the circle
+   on both sides, and the reference sets it on two. */
+.os-badge--circle > span { inline-size: 82%; }
+.os-badge--drop > span   { inline-size: 100%; }
+
+/* ---------- the droplet ----------
+   A circle of radius W/2 centred at (W/2, W/2), and a tip below it on the
+   axis, joined by the two tangent lines from that tip to the circle. For an
+   apex at y = 1.34W the tangency angle is 53.46deg, which fixes every
+   coefficient below. Rounding the tip with the inscribed circle of the apex
+   angle at .13W lifts the lowest ink to 1.2516W - and THAT, not the virtual
+   apex, is the box's height, so the shape fills the box exactly.
+   Tangency is exact at all four joins, and .13W is the tightest radius in
+   the section: 12.5px at the phone's width. */
+.os-badge--drop {
+  --os-drop-w: clamp(100px, 10cqw, 138px);
+  inline-size: var(--os-drop-w);
+  block-size: calc(var(--os-drop-w) * 1.2516);
+  flex-direction: column;
+  justify-content: center;
+  gap: .18em;
+  padding: 0 .5em calc(var(--os-drop-w) * .34);
+  white-space: normal;
+  text-align: center;
+  font-size: clamp(0.8rem, 0.9cqw, 1rem);
+  /* a clipped box cannot carry a box-shadow, so the same weight is a filter */
+  box-shadow: none;
+  filter: drop-shadow(0 7px 11px rgba(8, 25, 45, .4));
+  clip-path: shape(
+    from 50% 0,
+    arc to calc(var(--os-drop-w) * .9018) calc(var(--os-drop-w) * .7976)
+      of calc(var(--os-drop-w) * .5) cw,
+    line to calc(var(--os-drop-w) * .6045) calc(var(--os-drop-w) * 1.199),
+    arc to calc(var(--os-drop-w) * .3955) calc(var(--os-drop-w) * 1.199)
+      of calc(var(--os-drop-w) * .13) cw,
+    line to calc(var(--os-drop-w) * .0982) calc(var(--os-drop-w) * .7976),
+    arc to 50% 0 of calc(var(--os-drop-w) * .5) cw,
+    close
+  );
+}
+.os-badge--drop .os-badge__icon { inline-size: 1.5em; block-size: 1.5em; }
+
+/* ---------- where each one sits ----------
+   Shares of the photograph, deliberately off any grid. Notch (3) is the
+   binding constraint: it is a full-depth band across two thirds of the
+   foot, so the two lowest badges are held above its roof. */
+.os-badge--place    { z-index: 8; inset-block-start: 5%;  inset-inline-end: 7%; }
+.os-badge--campus   { z-index: 6; inset-block-start: 26%; inset-inline-start: 6%; }
+.os-badge--line     { z-index: 7; inset-block-start: 35%; inset-inline-end: 8%; }
+.os-badge--labs     { z-index: 6; inset-block-start: 53%; inset-inline-start: 12%; }
+.os-badge--origin   { z-index: 7; inset-block-start: 50%; inset-inline-end: 10%; }
+.os-badge--entities { z-index: 6; inset-block-start: 70%; inset-inline-start: 4%; }
+
+/* =========================================================
+   no shape() support (Firefox today): plain rounded cards, the
+   title above them, the group line below the photograph.
+   ========================================================= */
+@supports not (clip-path: shape(from 0 0, line to 100% 0)) {
+  .os__card, [dir="rtl"] .os__card, .rtl-mode .os__card {
+    clip-path: none;
+    border-radius: var(--os-radius);
+    padding-block-start: clamp(28px, 3.4cqw, 56px);
+  }
+  /* the title already stands above the cards in its own grid row, so with
+     no notch to cut there is nothing to move */
+  .os__img, [dir="rtl"] .os__img, .rtl-mode .os__img {
+    clip-path: none;
+    border-radius: var(--os-radius);
+    block-size: calc(100% - var(--os-notch-h));
+  }
+  .os__group {
+    inset-inline: 0;
+    inline-size: auto;
+    align-items: flex-start;
+    text-align: start;
+  }
+  .os-badge--drop {
+    clip-path: none;
+    border-radius: 999px;
+    inline-size: auto;
+    block-size: auto;
+    flex-direction: row;
+    padding: clamp(10px, 1.1cqw, 16px) clamp(16px, 1.7cqw, 26px);
+    white-space: nowrap;
+    font-size: clamp(0.95rem, 1.05cqw, 1.25rem);
+    filter: none;
+    box-shadow: 0 8px 20px -10px rgba(8, 25, 45, .5);
+  }
+  .os-badge--drop .os-badge__icon { inline-size: 1.25em; block-size: 1.25em; }
+}
+
+/* =========================================================
+   700 - 1099: photograph on top, card under it. Notch (1)
+   moves to the card's top END corner so it still faces the
+   photograph, now across the row gap instead of the column gap.
+   ========================================================= */
+@media (max-width: 1099px) {
+  .os__stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    row-gap: var(--os-gap);
+  }
+
+  .os__tab   { grid-row: 1; grid-column: 1; margin-block-end: 0; }   /* the row gap is its air */
+  .os__media { grid-row: 2; grid-column: 1; aspect-ratio: 16 / 10; }
+  .os__card  { grid-row: 3; grid-column: 1; }
+
+  /* The photograph is squatter here than in two columns while notch (3) keeps
+     its full depth, so the two lowest badges have less room above its roof
+     than they do at 1440 and come up to meet it. */
+  .os-badge--place    { inset-block-start: 5%;  inset-inline-end: 5%; }
+  /* 10% of this squatter photograph is inside notch (2), which is page and
+     not picture - the badge would have sat on white. It clears the notch's
+     floor at every width in this band instead. */
+  .os-badge--campus   { inset-block-start: 24%; inset-inline-start: 5%; }
+  .os-badge--line     { inset-block-start: 36%; inset-inline-end: 6%; }
+  .os-badge--labs     { inset-block-start: 48%; inset-inline-start: 6%; }
+  .os-badge--origin   { inset-block-start: 45%; inset-inline-end: 8%; }
+  .os-badge--entities { inset-block-start: 68%; inset-inline-start: 4%; }
+
+  /* cqw halved when the card went full width, which would shrink the title at
+     the exact moment it has twice the room. Measured against the viewport
+     instead, and given a longer measure, it fills the card it now owns. */
+  .os__title {
+    font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+    max-inline-size: 14em;
+  }
+}
+
+/* =========================================================
+   under 700: one column, no notches, three badges. The title
+   becomes a plain heading over both cards and the group line a
+   plain block under the photograph.
+   ========================================================= */
+@media (max-width: 699px) {
+  .os__stage {
+    --os-radius: 24px;
+    grid-template-rows: auto auto auto;
+    row-gap: 16px;
+  }
+
+  /* the same first row, a size up for the small screen */
+  .os__tab { justify-self: stretch; margin-block-end: 0; padding-inline: 2px; }
+  .os__tab-text { font-size: 1.75rem; }
+
+  /* --os-group-drop is the block's own height plus its gap: the figure keeps
+     the photograph's box exactly - so every badge percentage still means a
+     share of the PHOTOGRAPH - and reserves the strip underneath for it. It
+     is set for two lines even though the line takes one at 390: at 360 the
+     English string is 319px against a 320px column. */
+  .os__media {
+    grid-row: 2;
+    grid-column: 1;
+    aspect-ratio: 4 / 3;
+    margin-block-end: var(--os-group-drop);
+    --os-group-drop: calc(1.1rem * 1.2 + 6px + .92rem * 1.5 * 2 + 14px);
+  }
+  .os__img,
+  [dir="rtl"] .os__img, .rtl-mode .os__img {
+    clip-path: none;
+    border-radius: var(--os-radius);
+  }
+  .os__card,
+  [dir="rtl"] .os__card, .rtl-mode .os__card {
+    grid-row: 3;
+    grid-column: 1;
+    clip-path: none;
+    border-radius: var(--os-radius);
+    padding: 26px 22px 30px;
+  }
+  .os__title { font-size: clamp(1.8rem, 7.4vw, 2.4rem); max-inline-size: none; }
+  .os__btn { margin-block-start: 22px; }
+
+  /* a plain block under the photograph */
+  .os__group {
+    inset-block: 100% auto;
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: auto;
+    align-items: flex-start;
+    text-align: start;
+    margin-block-start: 14px;
+  }
+  .os__group-title { font-size: 1.1rem; }
+  .os__group-line  { font-size: .92rem; }
+
+  /* three stickers, not six - the rest would only stack up */
+  .os-badge--line,
+  .os-badge--labs,
+  .os-badge--entities { display: none; }
+
+  .os-badge { font-size: .82rem; }
+  .os-badge--pill { padding: 8px 14px; }
+  .os-badge--circle { inline-size: 76px; block-size: 76px; font-size: .66rem; }
+  /* the rounded tip is .13 of this, and it may not fall under 12px */
+  .os-badge--drop { --os-drop-w: 96px; font-size: .66rem; }
+
+  .os-badge--place  { inset-block-start: 4%;  inset-inline-end: 4%; }
+  .os-badge--campus { inset-block-start: 38%; inset-inline-start: 5%; }
+  /* the droplet is 1.25 of its own width tall: at 52% its tip landed on the
+     photograph's foot with half a pixel to spare, which is not a margin */
+  .os-badge--origin { inset-block-start: 43%; inset-inline-end: 6%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os__btn { transition: none; }
+  .os__btn:hover { transform: none; }
+}
+
+/* ══════════ GROUP SECTOR PAGES ══════════ */
+.sx-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0a1020 0%,#1a2a4e 50%,#0e1d3a 100%);padding-block:76px 56px;text-align:center}
+.sx-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 18% 12%,rgba(59,130,246,0.20),transparent 46%),radial-gradient(circle at 86% 88%,rgba(99,102,241,0.14),transparent 44%);pointer-events:none}
+.sx-hero-inner{position:relative;z-index:1;max-width:820px;margin:0 auto}
+.sx-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;border-radius:999px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.28);color:#93c5fd;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:22px}
+.sx-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:#3b82f6;box-shadow:0 0 10px #3b82f6}
+.sx-hero h1{font-family:'Rajdhani',sans-serif;font-size:46px;font-weight:700;line-height:1.1;color:#fff;margin-bottom:12px}
+.sx-hero h1 em{font-style:normal;color:#3b82f6}
+.sx-tagline{font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:600;color:#cfe0ff;margin-bottom:14px;line-height:1.35}
+.sx-intro{font-family:'Exo 2',sans-serif;font-size:14.5px;line-height:1.85;color:rgba(255,255,255,0.62);max-width:680px;margin:0 auto}
+.sx-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:860px;margin:38px auto 0}
+.sx-stats.is-3{grid-template-columns:repeat(3,1fr);max-width:660px}
+.sx-stat{padding:18px 12px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09)}
+.sx-stat-num{font-family:'Rajdhani',sans-serif;font-size:34px;font-weight:700;line-height:1;color:#60a5fa;margin-bottom:8px}
+.sx-stat-label{font-family:'Exo 2',sans-serif;font-size:12px;line-height:1.45;color:rgba(255,255,255,0.58)}
+
+/* section switcher */
+.sx-tabs{background:#fff;border-bottom:1px solid #e8ebf0;position:sticky;top:var(--nav-h);z-index:20}
+.sx-tabs-inner{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.sx-tabs-inner::-webkit-scrollbar{display:none}
+.sx-tab{flex:0 0 auto;padding:9px 16px;border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:#475467;text-decoration:none;border:1px solid transparent;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.sx-tab:hover{background:#f3f6fb;color:#0f2137}
+.sx-tab.is-current{background:#eaf2ff;border-color:#bcd3fb;color:#1d4ed8}
+
+/* sections */
+.sx-section{padding-block:64px;background:#fff;scroll-margin-top:calc(var(--nav-h) + 56px)}
+.sx-section.is-tint{background:#f5f7fb}
+.sx-head{max-width:720px;margin:0 auto 34px;text-align:center}
+.sx-head h2{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;line-height:1.2;color:#0a0f1c;margin-bottom:10px}
+.sx-head p{font-family:'Exo 2',sans-serif;font-size:14.5px;line-height:1.8;color:#667085}
+
+/* entity table */
+.sx-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e6e9ef;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(15,23,42,0.05)}
+.sx-table th,.sx-table td{padding:16px 20px;text-align:start;vertical-align:top;font-family:'Exo 2',sans-serif;font-size:13.5px;line-height:1.65;border-bottom:1px solid #eef1f5}
+.sx-table thead th{background:#0e1d3a;color:#fff;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border-bottom:none}
+.sx-table tbody tr:last-child td{border-bottom:none}
+.sx-table tbody tr:hover td{background:#f8fafd}
+.sx-table td.sx-name{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;color:#0a0f1c;white-space:nowrap}
+.sx-table td.sx-role{color:#344054}
+.sx-table td.sx-meta{white-space:nowrap}
+.sx-pill{display:inline-block;padding:4px 12px;border-radius:999px;background:#eef4ff;border:1px solid #d5e3fb;color:#1d4ed8;font-family:'Rajdhani',sans-serif;font-size:12.5px;font-weight:700;white-space:normal}
+
+/* cards */
+.sx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.sx-card{background:#fff;border:1px solid #e6e9ef;border-radius:14px;padding:24px 22px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.sx-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(15,23,42,0.08);border-color:#c8d8ef}
+.sx-card-num{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;margin-bottom:14px}
+.sx-card h3{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;line-height:1.3;color:#0a0f1c;margin-bottom:8px}
+.sx-card p{font-family:'Exo 2',sans-serif;font-size:13.5px;line-height:1.75;color:#5f6470}
+
+/* capability groups */
+.sx-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.sx-group{background:#fff;border:1px solid #e6e9ef;border-radius:14px;padding:26px 24px;border-top:3px solid #3b82f6}
+.sx-group h3{font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:700;color:#0a0f1c;margin-bottom:14px}
+.sx-group ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sx-group li{position:relative;padding-inline-start:20px;font-family:'Exo 2',sans-serif;font-size:13.5px;line-height:1.7;color:#4b5563}
+.sx-group li::before{content:'';position:absolute;inset-inline-start:0;top:9px;width:7px;height:7px;border-radius:50%;background:#3b82f6}
+
+/* facts */
+.sx-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px;margin:0 auto}
+.sx-fact{text-align:center;padding:26px 14px;border-radius:14px;background:#fff;border:1px solid #e6e9ef}
+.sx-fact-num{font-family:'Rajdhani',sans-serif;font-size:38px;font-weight:700;line-height:1;color:#2563eb;margin-bottom:8px}
+.sx-fact-label{font-family:'Exo 2',sans-serif;font-size:13px;line-height:1.5;color:#5f6470}
+
+/* delivery chain */
+.sx-steps{max-width:820px;margin:0 auto;display:grid;gap:12px;counter-reset:sx}
+.sx-step{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid #e6e9ef;border-radius:14px;padding:20px 22px}
+.sx-step-num{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700}
+.sx-step h3{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#0a0f1c;margin-bottom:4px}
+.sx-step p{font-family:'Exo 2',sans-serif;font-size:13.5px;line-height:1.75;color:#5f6470}
+
+/* operating models */
+.sx-scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.sx-scenario{background:#fff;border:1px solid #e6e9ef;border-radius:14px;padding:26px 24px;display:flex;flex-direction:column}
+.sx-scenario h3{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:#0a0f1c;margin-bottom:8px;line-height:1.25}
+.sx-scenario p{font-family:'Exo 2',sans-serif;font-size:13.5px;line-height:1.75;color:#5f6470;margin-bottom:16px}
+.sx-parts{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:8px}
+.sx-parts li{padding:9px 14px;border-radius:10px;background:#f3f6fb;border:1px solid #e3e9f3;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:#1f2937}
+.sx-note{max-width:760px;margin:26px auto 0;text-align:center;font-family:'Exo 2',sans-serif;font-size:12.5px;line-height:1.7;color:#7a8394}
+
+/* related + cta */
+.sx-related{background:#fff;padding-block:44px;border-top:1px solid #eef1f5}
+.sx-related-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.sx-related-label{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#8a93a3;margin-inline-end:6px}
+.sx-related a{padding:9px 18px;border-radius:999px;background:#f3f6fb;border:1px solid #e3e9f3;color:#1f2937;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.sx-related a:hover{background:#e8f0fe;border-color:#bcd3fb;color:#1d4ed8}
+.sx-cta{background:linear-gradient(135deg,#0a1020 0%,#1a2a4e 50%,#0e1d3a 100%);padding-block:64px;text-align:center}
+.sx-cta h2{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;line-height:1.2;color:#fff;margin-bottom:12px}
+.sx-cta p{font-family:'Exo 2',sans-serif;font-size:14.5px;line-height:1.8;color:rgba(255,255,255,0.62);max-width:640px;margin:0 auto 26px}
+.sx-cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.sx-btn{display:inline-block;padding:13px 30px;border-radius:8px;font-family:'Rajdhani',sans-serif;font-size:13.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;transition:transform .15s,background .2s,border-color .2s}
+.sx-btn:hover{transform:translateY(-2px)}
+.sx-btn-fill{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff}
+.sx-btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,0.35)}
+.sx-btn-ghost:hover{border-color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.06)}
+
+@media(max-width:860px){
+  .sx-hero{padding-block:56px 44px}
+  .sx-hero h1{font-size:36px}
+  .sx-stats,.sx-stats.is-3{grid-template-columns:repeat(2,1fr)}
+  .sx-facts{grid-template-columns:repeat(2,1fr)}
+  .sx-section{padding-block:48px}
+  .sx-head h2,.sx-cta h2{font-size:26px}
+  /* the entity table becomes a stack of cards */
+  .sx-table thead{display:none}
+  .sx-table,.sx-table tbody,.sx-table tr,.sx-table td{display:block;width:100%}
+  .sx-table tr{padding:16px 18px;border-bottom:1px solid #eef1f5}
+  .sx-table tbody tr:last-child{border-bottom:none}
+  .sx-table td{padding:3px 0;border-bottom:none}
+  .sx-table td.sx-name,.sx-table td.sx-meta{white-space:normal}
+  .sx-table td.sx-meta{padding-top:8px}
+}
+@media(max-width:480px){
+  .sx-hero h1{font-size:30px}
+  .sx-tagline{font-size:17px}
+  .sx-stat-num{font-size:28px}
+  .sx-step{flex-direction:column;gap:12px}
+}
+
+/* a sector hand-off band and a status pill, used on the solution pages */
+.sx-band{background:#f5f7fb;padding-block:44px}
+.sx-band-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;max-width:1040px;margin:0 auto;padding:28px 32px;background:#fff;border:1px solid #e6e9ef;border-radius:16px;border-inline-start:4px solid #3b82f6}
+.sx-band h3{font-family:'Rajdhani',sans-serif;font-size:21px;font-weight:700;line-height:1.3;color:#0a0f1c;margin-bottom:6px}
+.sx-band p{font-family:'Exo 2',sans-serif;font-size:13.5px;line-height:1.75;color:#5f6470;max-width:640px}
+.sx-band-link{flex:0 0 auto;padding:11px 22px;border-radius:8px;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;transition:transform .15s}
+.sx-band-link:hover{transform:translateY(-2px)}
+.sx-status{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:#eef5ff;border:1px solid #bcd6ff;color:#1d4ed8;font-family:'Rajdhani',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:14px}
+.sx-status::before{content:'';width:7px;height:7px;border-radius:50%;background:#3b82f6}
+.sx-more{text-align:center;margin-top:26px}
+.sx-more a{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#2563eb;text-decoration:none}
+.sx-more a:hover{text-decoration:underline}
+
+/* =========================================================
+   REVEAL ON SCROLL
+   The entrance the Silver Wolf site has: a block fades in while it slides a
+   short way from below, from its own side, or up from 92% of its size, the
+   moment it scrolls into view - once, like Elementor's entrance animations.
+   Direction and delay are authored on the element (see assets/js/reveal.js);
+   the hiding only happens under html.js-reveal, which the head script sets
+   when an observer exists and the user has not asked for reduced motion, so
+   without JS, or with reduced motion, nothing is ever hidden. Once an element
+   is in, the script strips the attribute and these rules stop applying: a
+   card's own hover transform is back in charge within the same second.
+   ========================================================= */
+/* A block waiting to come in from the side sits 72px out (and the stacked
+   card decks lean past the edge too). Without this the page was up to 60px
+   wider than a phone until everything had been scrolled past, so it could
+   be dragged sideways, and in Arabic it opened shifted. clip, not hidden:
+   the sticky bars keep working. */
+html, body { overflow-x: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js-reveal [data-reveal] {
+    --rv-x: 0px;
+    --rv-y: 0px;
+    --rv-s: 1;
+    --rv-dur: 1.05s;
+    /* ease-out quint: fast off the mark, the last pixels settle slowly */
+    --rv-ease: cubic-bezier(.22, .61, .21, 1);
+    opacity: 0;
+    transform: translate3d(var(--rv-x), var(--rv-y), 0) scale(var(--rv-s));
+    transition: opacity var(--rv-dur) var(--rv-ease), transform var(--rv-dur) var(--rv-ease);
+    transition-delay: var(--rv-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  html.js-reveal [data-reveal="up"]    { --rv-y: 56px; }
+  html.js-reveal [data-reveal="down"]  { --rv-y: -40px; }
+  html.js-reveal [data-reveal="start"] { --rv-x: -72px; }
+  html.js-reveal [data-reveal="end"]   { --rv-x: 72px; }
+  html.js-reveal [data-reveal="scale"] { --rv-s: .92; --rv-y: 14px; }
+  html.js-reveal [data-reveal="fade"]  { --rv-dur: 1.3s; }
+  /* the sides are logical: in Arabic "start" comes from the right */
+  html[dir="rtl"].js-reveal [data-reveal="start"], html.js-reveal .rtl-mode [data-reveal="start"] { --rv-x: 72px; }
+  html[dir="rtl"].js-reveal [data-reveal="end"],   html.js-reveal .rtl-mode [data-reveal="end"]   { --rv-x: -72px; }
+  html.js-reveal [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+  /* an element tagged at runtime jumps to hidden instead of fading out */
+  html.js-reveal [data-reveal].rv-prep { transition: none; }
+}
+
+/* =========================================================
+   SPLIT TEXT  -  a heading arrives letter by letter
+   The headings on itsecurityct.com: every character puffs in from large
+   and blurred, each a few ms after the one before, the moment the heading
+   scrolls into view (assets/js/split-text.js). Hidden only under
+   html.js-reveal, the same gate as the reveal system, so without JS or with
+   reduced motion the text simply stands there.
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-reveal [data-split]:not(.is-animated) { visibility: hidden; }
+  [data-split] .split-word { display: inline-block; white-space: nowrap; }
+  [data-split] .split-ltr { unicode-bidi: isolate; }
+  [data-split] .char { display: inline-block; }
+  @keyframes iso-puff {
+    from { opacity: 0; transform: scale(1.8); filter: blur(4px); }
+  }
+  [data-split].is-animated .char {
+    animation: iso-puff .9s cubic-bezier(.5, 0, .5, 1) both;
+    animation-delay: calc(var(--char-delay, 30ms) * var(--char-index, 0));
+  }
+  /* a decoration does not reach into an inline-block (and `inherit` would only
+     read the word box, which has none), so the underlined word in the Our
+     Story title draws the same line on each of its own letters instead */
+  .os__mark .char {
+    text-decoration-line: underline;
+    text-decoration-thickness: .06em;
+    text-underline-offset: .14em;
+    text-decoration-skip-ink: none;
+  }
+}
+
+/* =========================================================
+   CIRCUIT DIVIDER  -  the railing's traces as a band between sections
+   The atrium's glass railings carry a printed circuit: bundles of two and
+   three parallel lines that bend at 60 degrees, in royal blue, sky blue and
+   an olive gold, running into pointy-top hexagons - outlined, double-ringed
+   or solid - that act as the nodes (drawn from the campus photographs). The
+   same motif, as a repeating tile (assets/brand/circuit-band.svg), runs as a
+   thin band where one section hands over to the next. It dissolves at both
+   ends like the partner strip, and drifts very slowly so it reads as live
+   circuitry rather than a border - still, for anyone who asked for less
+   motion, it stands still.
+   ========================================================= */
+.circuit-divider {
+  --cd-h: clamp(34px, 3.4vw, 50px);
+  position: relative;
+  block-size: var(--cd-h);
+  margin: 0;
+  background: #ffffff url('../brand/circuit-band.svg') repeat-x center / auto var(--cd-h);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  animation: circuit-drift 60s linear infinite;
+}
+/* the band sits on the lower section's ground: a touch of air above and below */
+.circuit-divider--why { padding-block: 0; margin-block: 0; }
+@keyframes circuit-drift {
+  from { background-position-x: 0; }
+  to   { background-position-x: calc(720px * var(--cd-h) / 50px); }
+}
+@media (prefers-reduced-motion: reduce) { .circuit-divider { animation: none; } }
+
+/* =========================================================
+   HOME: a softer ground (2026-12-07)
+   The user found the home page too white. Pure-white grounds become a
+   cool light grey-blue and the light bands one step deeper (never the warm
+   cream, which they turned down on 2026-12-06); white cards stay white and
+   now stand off the ground. (A gold Solutions band was tried the same day and
+   turned down: "not suitable for the site".)
+   ========================================================= */
+body.page-home {
+  --home-ground: #eef2f7;
+  background: var(--home-ground);
+}
+body.page-home .hero,
+body.page-home .hero__card,
+body.page-home .group-band,
+body.page-home .os { background: var(--home-ground); }
+@media (max-width: 760px) { body.page-home nav { background: var(--home-ground); } }
+body.page-home .circuit-divider { background-color: var(--home-ground); }
+body.page-home .key-figures-section {
+  background: radial-gradient(circle at top left, rgba(59,130,246,0.10), transparent 28%), #e7edf4;
+}
+
+/* =========================================================
+   HOME SOLUTIONS  -  redesigned 2026-12-07
+   The hero's navy panel colour, so the page has one dark voice. A split
+   header - title on the start side, the paragraph and one button on the
+   end side, both sitting on one baseline - then four equal cards. Every card
+   carries the same parts in the same places: the clip, a number and the
+   domain, the title, two lines of description, and an arrow pinned to the
+   foot, so the four line up however long their copy runs.
+   ========================================================= */
+.hsol {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(64px, 7vw, 108px);
+  background:
+    radial-gradient(60% 70% at 0% 0%, rgba(10, 132, 255, .16), transparent 62%),
+    radial-gradient(50% 60% at 100% 100%, rgba(10, 132, 255, .10), transparent 60%),
+    #0f2137;
+  color: #fff;
+}
+.hsol__inner {
+  max-inline-size: calc(var(--container-max) + var(--page-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* ---- header ---- */
+.hsol__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 28px clamp(32px, 5vw, 80px);
+  padding-block-end: clamp(28px, 3vw, 40px);
+  margin-block-end: clamp(32px, 3.4vw, 48px);
+  border-block-end: 1px solid rgba(255, 255, 255, .12);
+}
+.hsol__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: #8ec2ff;
+}
+.hsol__eyebrow::before {
+  content: '';
+  inline-size: 28px;
+  block-size: 2px;
+  border-radius: 2px;
+  background: #0a84ff;
+}
+.hsol__h2 {
+  margin: 0;
+  max-inline-size: 26ch;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.06;
+  color: #fff;
+}
+.hsol__lede {
+  margin: 0 0 22px;
+  max-inline-size: 44ch;
+  font-family: 'Exo 2', sans-serif;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .74);
+}
+.hsol__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 48px;
+  padding-inline: 24px;
+  border: 1px solid rgba(255, 255, 255, .34);
+  border-radius: 999px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: .03em;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.hsol__btn svg { inline-size: 18px; block-size: 18px; }
+.hsol__btn:hover { background: #0066ff; border-color: #0066ff; }
+.hsol__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---- the four cards ---- */
+.hsol__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+.hsol__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 22px;
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .025));
+  color: #fff;
+}
+.hsol__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0a1830;
+  margin-block-end: 20px;
+}
+.hsol__media video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.hsol__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 12px;
+  margin-block-end: 12px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.35;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #8ec2ff;
+}
+.hsol__num {
+  padding-inline-end: 10px;
+  border-inline-end: 1px solid rgba(142, 194, 255, .35);
+  color: #fff;
+  letter-spacing: .06em;
+}
+.hsol__title {
+  display: block;
+  padding-inline: 12px;
+  margin-block-end: 10px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: clamp(19px, 1.45vw, 22px);
+  line-height: 1.2;
+  color: #fff;
+}
+.hsol__desc {
+  display: block;
+  padding-inline: 12px;
+  margin-block-end: 0;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .66);
+}
+/* The four cards are for display only (the user's call, 2026-12-14): no
+   link, no arrow, nothing that answers the pointer. "Explore our solutions"
+   in the head is the way into solutions.php. */
+[dir="rtl"] .hsol__btn svg, .rtl-mode .hsol__btn svg { transform: scaleX(-1); }
+
+/* Arabic: no tracking on joined script */
+[dir="rtl"] .hsol__meta, .rtl-mode .hsol__meta,
+[dir="rtl"] .hsol__btn, .rtl-mode .hsol__btn { letter-spacing: 0; }
+
+/* Each card is a subgrid of four rows, so the domain line, the title and
+   the description start on the same line across the whole row of cards
+   even when one domain name wraps to two lines. */
+@supports (grid-template-rows: subgrid) {
+  .hsol__card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
+  }
+  .hsol__meta { align-self: start; }
+}
+@media (max-width: 1100px) {
+  .hsol__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hsol__head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 600px) {
+  .hsol__grid { grid-template-columns: minmax(0, 1fr); }
+  .hsol__media { aspect-ratio: 16 / 9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hsol__btn { transition: none; }
+}
+
+/* =========================================================
+   HOME "WHAT WE BUILD" - bento redesign 2026-12-07
+   Four full-bleed photo cards on a 12-column grid, sized wide / narrow
+   then narrow / wide so the band reads as one staggered composition.
+   The copy sits on a navy veil at the foot of each photo; the domain tag
+   and an outlined number sit on a lighter veil at the head. Below 700px a
+   card turns into photo-on-top, navy panel underneath, so the long
+   descriptions never cover the picture on a phone.
+   Photos: assets/photos/build-*.webp (from the user's assets/alawneh set).
+   ========================================================= */
+.wwb {
+  position: relative;
+  padding-block: clamp(64px, 7vw, 108px);
+  background: var(--home-ground, #eef2f7);
+}
+.wwb__inner {
+  max-inline-size: calc(var(--container-max) + var(--page-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* ---- header ---- */
+.wwb__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 20px clamp(32px, 5vw, 80px);
+  margin-block-end: clamp(32px, 3.4vw, 48px);
+}
+.wwb__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: #2563eb;
+}
+.wwb__eyebrow::before {
+  content: '';
+  inline-size: 28px;
+  block-size: 2px;
+  border-radius: 2px;
+  background: #0a84ff;
+}
+.wwb__h2 {
+  margin: 0;
+  max-inline-size: 22ch;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.04;
+  color: #0f2137;
+}
+.wwb__lede {
+  margin: 0;
+  max-inline-size: 46ch;
+  font-family: 'Exo 2', sans-serif;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.7;
+  color: #475569;
+}
+
+/* ---- the bento ---- */
+.wwb__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: clamp(470px, 40vw, 580px);
+  gap: clamp(14px, 1.6vw, 22px);
+}
+.wwb__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 28px;
+  background: #0f2137;
+  color: #fff;
+  box-shadow: 0 24px 50px -24px rgba(15, 33, 55, .45);
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s ease;
+}
+.wwb__card:nth-child(4n+1),
+.wwb__card:nth-child(4n)   { grid-column: span 7; }
+.wwb__card:nth-child(4n+2),
+.wwb__card:nth-child(4n+3) { grid-column: span 5; }
+
+.wwb__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  overflow: hidden;
+}
+.wwb__media img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+/* the two veils: a light one under the tag row, a deep one under the copy */
+.wwb__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(8, 20, 38, .5) 0%, rgba(8, 20, 38, 0) 20%),
+    linear-gradient(0deg, rgba(8, 20, 38, .97) 0%, rgba(8, 20, 38, .88) 28%, rgba(8, 20, 38, .45) 46%, rgba(8, 20, 38, 0) 62%);
+  pointer-events: none;
+}
+/* hairline that turns brand blue on hover */
+.wwb__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10);
+  pointer-events: none;
+  transition: box-shadow .45s ease;
+}
+
+.wwb__top {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(18px, 2vw, 28px);
+}
+.wwb__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px;
+  border: 1px solid rgba(255, 255, 255, .26);
+  border-radius: 999px;
+  background: rgba(15, 33, 55, .42);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.2;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.wwb__tag::before {
+  content: '';
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: #0a84ff;
+  box-shadow: 0 0 0 4px rgba(10, 132, 255, .28);
+}
+.wwb__num {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: clamp(44px, 4.2vw, 68px);
+  line-height: .85;
+  color: transparent;
+  -webkit-text-stroke: 1.3px rgba(255, 255, 255, .85);
+  transition: color .45s ease;
+}
+
+.wwb__body {
+  padding: clamp(22px, 2.4vw, 36px);
+  max-inline-size: 640px;
+}
+.wwb__title {
+  margin: 0 0 14px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 2.1vw, 32px);
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(8, 20, 38, .55);
+}
+.wwb__title::after {
+  content: '';
+  display: block;
+  inline-size: 44px;
+  block-size: 3px;
+  margin-block-start: 14px;
+  border-radius: 3px;
+  background: #0a84ff;
+  transition: inline-size .5s cubic-bezier(.2, .7, .2, 1);
+}
+.wwb__desc {
+  margin: 0;
+  max-inline-size: 56ch;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .82);
+}
+
+@media (hover: hover) {
+  .wwb__card:hover { transform: translateY(-6px); box-shadow: 0 34px 60px -26px rgba(15, 33, 55, .55); }
+  .wwb__card:hover .wwb__media img { transform: scale(1.08); }
+  .wwb__card:hover::after { box-shadow: inset 0 0 0 1px rgba(10, 132, 255, .75); }
+  .wwb__card:hover .wwb__title::after { inline-size: 96px; }
+  .wwb__card:hover .wwb__num { color: rgba(255, 255, 255, .92); }
+}
+
+/* ---- tablet: two equal columns ---- */
+@media (max-width: 1100px) {
+  .wwb__card:nth-child(n) { grid-column: span 6; }
+  .wwb__grid { grid-auto-rows: clamp(460px, 58vw, 560px); }
+}
+@media (max-width: 860px) {
+  .wwb__head { grid-template-columns: 1fr; }
+}
+
+/* ---- phone: photo on top, navy panel underneath ---- */
+@media (max-width: 700px) {
+  .wwb__grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .wwb__card:nth-child(n) { grid-column: auto; }
+  .wwb__card { border-radius: 22px; justify-content: flex-start; }
+  .wwb__media { position: relative; inset: auto; z-index: 0; aspect-ratio: 4 / 3; }
+  .wwb__card::before {
+    inset: 0 0 auto;
+    aspect-ratio: 4 / 3;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(8, 20, 38, .5) 0%, rgba(8, 20, 38, 0) 34%),
+      linear-gradient(0deg, #0f2137 0%, rgba(15, 33, 55, 0) 32%);
+  }
+  .wwb__top { z-index: 2; padding: 16px; }
+  .wwb__num { font-size: 44px; }
+  .wwb__body { position: relative; z-index: 2; margin-block-start: -28px; padding: 0 20px 24px; }
+  .wwb__title { font-size: 23px; }
+  .wwb__desc { font-size: 14.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wwb__card, .wwb__media img, .wwb__title::after, .wwb__num { transition: none; }
+  .wwb__card:hover { transform: none; }
+  .wwb__card:hover .wwb__media img { transform: scale(1.02); }
+}
+
+/* =========================================================
+   HOME "WHY ISO CITY" cards - graphite (2026-12-08)
+   The user asked for these four cards in a colour other than blue. A
+   neutral charcoal, not navy: it sits with the dark bands on the page
+   without adding a second hue (green, gold and cream were all rejected).
+   Scoped to body.page-home because index.php's inline rules load later.
+   ========================================================= */
+body.page-home .why-grid { gap: 20px; }
+body.page-home .why-card {
+  position: relative;
+  padding: 34px 22px 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, .06);
+  background: linear-gradient(165deg, #2a2e35 0%, #1b1e23 100%);
+  box-shadow: 0 22px 40px -22px rgba(17, 19, 23, .55);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+/* a faint light edge along the top, like brushed metal */
+body.page-home .why-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 22% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+}
+body.page-home .why-card:hover {
+  background: linear-gradient(165deg, #2f343c 0%, #1e2126 100%);
+  border-color: rgba(255, 255, 255, .14);
+  box-shadow: 0 30px 50px -24px rgba(17, 19, 23, .65);
+  transform: translateY(-4px);
+}
+body.page-home .why-card .why-icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: none;
+  transition: background .3s ease, transform .3s ease;
+}
+body.page-home .why-card .why-icon svg { stroke: #fff; }
+body.page-home .why-card:hover .why-icon {
+  background: #fff;
+  box-shadow: none;
+  transform: translateY(-3px);
+}
+body.page-home .why-card:hover .why-icon svg { stroke: #1b1e23; }
+body.page-home .why-title {
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: .06em;
+  margin-bottom: 10px;
+}
+body.page-home .why-desc {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, .66);
+}
+@media (prefers-reduced-motion: reduce) {
+  body.page-home .why-card, body.page-home .why-card .why-icon { transition: none; }
+  body.page-home .why-card:hover, body.page-home .why-card:hover .why-icon { transform: none; }
+}
+
+/* =========================================================
+   HOME "READY TO START" - the S-curve (2026-12-08)
+   Built from a reference the user sent (mission / vision S): two half-discs
+   share one vertical axis - the top one opens to the end side, the bottom one
+   to the start side - filled with one diagonal gradient, brand blue into the
+   page navy. A white badge sits on each disc's centre; the cards tuck under
+   the discs on either side. All geometry hangs off --R (disc radius):
+   centre-to-centre distance 1.325R, ribbon height 3.325R, badge 0.66R.
+   Card 1 grows upward from 1.55R, card 2 downward from 1.775R, so longer
+   copy (Arabic) never runs into the curve. Below 1001px it stacks.
+   ========================================================= */
+.rdy {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(64px, 7vw, 104px) clamp(72px, 8vw, 120px);
+  background: var(--home-ground, #eef2f7);
+}
+/* faint rings in the far corner, like the reference */
+.rdy::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -180px;
+  inset-inline-end: -180px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 46px, rgba(15, 33, 55, .07) 47px 48px);
+  -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+  pointer-events: none;
+}
+.rdy__inner {
+  position: relative;
+  max-inline-size: calc(var(--container-max) + var(--page-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+.rdy__head { text-align: center; max-inline-size: 680px; margin: 0 auto; }
+.rdy__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2563eb;
+}
+.rdy__eyebrow::before,
+.rdy__eyebrow::after { content: ''; width: 24px; height: 2px; border-radius: 2px; background: #0a84ff; }
+.rdy__h2 {
+  margin: 0 0 14px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+  line-height: 1.04;
+  color: #0f2137;
+}
+.rdy__lede {
+  margin: 0;
+  font-family: 'Exo 2', sans-serif;
+  font-size: clamp(15px, 1.1vw, 16.5px);
+  line-height: 1.7;
+  color: #475569;
+}
+
+/* ---- the stage ---- */
+.rdy__stage {
+  --R: 200px;
+  --badge: calc(var(--R) * .66);
+  position: relative;
+  max-inline-size: 1080px;
+  height: calc(var(--R) * 3.325 + 40px);
+  margin: 56px auto 0;
+}
+.rdy__ribbon {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: calc(var(--R) * 2);
+  height: calc(var(--R) * 3.325);
+  margin-left: calc(var(--R) * -1);
+  filter: drop-shadow(0 26px 34px rgba(15, 33, 55, .22));
+  pointer-events: none;
+}
+html[dir="rtl"] .rdy__ribbon,
+html[lang="ar"] .rdy__ribbon { transform: scaleX(-1); }
+
+.rdy__badge {
+  position: absolute;
+  z-index: 3;
+  left: calc(50% - var(--badge) / 2);
+  width: var(--badge);
+  height: var(--badge);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f4f7fb;
+  box-shadow: 0 14px 30px -10px rgba(15, 33, 55, .35), inset 0 0 0 1px rgba(255, 255, 255, .9);
+}
+.rdy__badge--1 { top: calc(var(--R) - var(--badge) / 2); }
+.rdy__badge--2 { top: calc(var(--R) * 2.325 - var(--badge) / 2); }
+.rdy__badge svg {
+  width: 46%;
+  height: 46%;
+  fill: none;
+  stroke: #0a84ff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rdy__slot {
+  position: absolute;
+  z-index: 1;
+  width: min(520px, 50%);
+}
+.rdy__slot--1 { inset-inline-end: 50%; bottom: calc(100% - var(--R) * 1.55); }
+.rdy__slot--2 { inset-inline-start: 50%; top: calc(var(--R) * 1.775); }
+
+.rdy__card {
+  position: relative;
+  padding: 36px 40px 34px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 30px 60px -30px rgba(15, 33, 55, .35), 0 2px 6px rgba(15, 33, 55, .04);
+  text-align: center;
+}
+.rdy__slot--1 .rdy__card { padding-inline-end: calc(var(--badge) / 2 + 52px); }
+.rdy__slot--2 .rdy__card { padding-inline-start: calc(var(--badge) / 2 + 52px); }
+.rdy__num {
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline-start: 26px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .12em;
+  color: rgba(15, 33, 55, .28);
+}
+.rdy__slot--2 .rdy__num { inset-inline-start: auto; inset-inline-end: 26px; }
+.rdy__title {
+  margin: 0 0 8px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 2.2vw, 32px);
+  line-height: 1.1;
+  color: #0f2137;
+}
+.rdy__kicker {
+  margin: 0 0 16px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+.rdy__desc {
+  margin: 0 auto 24px;
+  max-inline-size: 44ch;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #475569;
+}
+.rdy__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 48px;
+  padding-inline: 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0a84ff, #0066ff);
+  box-shadow: 0 12px 24px -12px rgba(0, 102, 255, .7);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: .03em;
+  color: #fff;
+  text-decoration: none;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.rdy__btn--navy { background: #0f2137; box-shadow: 0 12px 24px -12px rgba(15, 33, 55, .7); }
+.rdy__btn:hover { transform: translateY(-2px); box-shadow: 0 16px 28px -12px rgba(0, 102, 255, .8); color: #fff; }
+.rdy__btn--navy:hover { box-shadow: 0 16px 28px -12px rgba(15, 33, 55, .8); }
+.rdy__btn:focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; }
+.rdy__btn .ready-panel-btn-arrow { transition: transform .25s ease; }
+.rdy__btn:hover .ready-panel-btn-arrow { transform: translateX(4px); }
+html[lang="ar"] .rdy__btn:hover .ready-panel-btn-arrow { transform: translateX(-4px); }
+
+/* ---- below 1001px: stacked cards, each with its badge on the top edge ---- */
+@media (max-width: 1000px) {
+  .rdy__stage {
+    --R: 150px;
+    height: auto;
+    max-inline-size: 560px;
+    display: grid;
+    margin-top: 72px;
+  }
+  .rdy__ribbon { display: none; }
+  .rdy__badge,
+  .rdy__slot { position: relative; inset: auto; left: auto; top: auto; bottom: auto; width: auto; }
+  .rdy__badge { justify-self: center; width: 96px; height: 96px; margin-bottom: -48px; }
+  .rdy__badge--1 { grid-row: 1; }
+  .rdy__slot--1  { grid-row: 2; }
+  .rdy__badge--2 { grid-row: 3; margin-top: 64px; }
+  .rdy__slot--2  { grid-row: 4; }
+  /* a short gradient stroke joins the two, the S folded flat */
+  .rdy__slot--1::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 2px);
+    top: 100%;
+    width: 4px;
+    height: 64px;
+    border-radius: 4px;
+    background: linear-gradient(#0a6cff, #0f2137);
+  }
+  .rdy__slot--1 .rdy__card,
+  .rdy__slot--2 .rdy__card { padding: 66px 26px 30px; }
+  .rdy__num { inset-block-start: 18px; }
+}
+@media (max-width: 480px) {
+  .rdy__title { font-size: 25px; }
+  .rdy__desc { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rdy__btn, .rdy__btn .ready-panel-btn-arrow { transition: none; }
+}
+
+/* the same S on the About page's Mission & Vision (2026-12-08): no buttons,
+   two paragraphs per card, so the paragraphs sit closer and the last ends flush */
+.rdy--mv .rdy__desc { margin-bottom: 12px; }
+.rdy--mv .rdy__desc:last-child { margin-bottom: 0; }
+
+/* =========================================================
+   ABOUT "OUR TEAM" - logo wall (2026-12-08)
+   Replaces the atrium photo with every mark in assets/logo_companys.
+   Desktop: a 7 x 2 grid of square tiles, ISO City leading on a navy 2 x 2
+   tile in its reversed (white) lockup, the other ten on white tiles sized by
+   equal ink area (width set inline from each file's aspect ratio). Silver
+   Wolf's white lockup keeps a navy tile of its own. 1000px and down: ISO City
+   becomes a full-width band over 5 x 2 tiles; phones: 2 x 5 shorter tiles.
+   ========================================================= */
+.lwall {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 14px;
+  margin: 44px 0 8px;
+}
+.lwall__lead,
+.lwall__tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.lwall__lead {
+  grid-column: span 2;
+  grid-row: span 2;
+  align-content: center;
+  gap: 18px;
+  padding: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 85% 10%, rgba(10, 132, 255, .32), transparent 60%),
+    linear-gradient(150deg, #12355d 0%, #0f2137 55%, #0a1828 100%);
+  box-shadow: 0 24px 44px -24px rgba(15, 33, 55, .6);
+}
+.lwall__lead img { width: 78%; height: auto; display: block; }
+.lwall__caption {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #8ec2ff;
+}
+.lwall__tile {
+  aspect-ratio: 1;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #e3e9f2;
+  box-shadow: 0 10px 24px -18px rgba(15, 33, 55, .35);
+  text-decoration: none;
+}
+.lwall__tile img { height: auto; max-height: 66%; object-fit: contain; display: block; }
+.lwall__tile--dark { background: linear-gradient(150deg, #12355d, #0f2137); border-color: transparent; }
+@media (hover: hover) {
+  .lwall__tile:hover { transform: translateY(-4px); border-color: rgba(10, 132, 255, .45); box-shadow: 0 18px 32px -18px rgba(15, 33, 55, .45); }
+  .lwall__lead:hover { transform: translateY(-4px); }
+}
+.lwall__tile:focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  .lwall { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .lwall__lead {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 22px;
+    padding: 26px 24px;
+  }
+  .lwall__lead img { width: min(260px, 46vw); }
+}
+@media (max-width: 600px) {
+  .lwall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .lwall__lead { grid-auto-flow: row; gap: 12px; padding: 24px 20px; }
+  .lwall__lead img { width: min(240px, 70vw); }
+  .lwall__tile { aspect-ratio: 16 / 10; border-radius: 14px; }
+  .lwall__tile img { max-height: 72%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lwall__lead, .lwall__tile { transition: none; }
+  .lwall__tile:hover, .lwall__lead:hover { transform: none; }
+}

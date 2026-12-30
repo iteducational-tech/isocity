@@ -1,0 +1,72 @@
+/* =========================================================
+   ISO CITY — Arabic edition
+   Loaded only when <html lang="ar" dir="rtl">. The layout itself turns
+   over through logical properties in main.css; this file sets the Arabic
+   typeface and corrects the few rules that were written left-to-right.
+   ========================================================= */
+
+/* ---------- typeface ----------
+   Rajdhani and Exo 2 carry no Arabic glyphs. Cairo carries both scripts, so
+   Latin model numbers and brand names inside Arabic text keep one voice.
+   Arabic letters join: any letter-spacing breaks the word apart, so it is
+   cleared everywhere, including the uppercase kickers. */
+html[lang="ar"] body,
+html[lang="ar"] body *:not(svg):not(svg *) {
+  font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] body {
+  line-height: 1.7;
+}
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4 {
+  line-height: 1.35;
+  font-weight: 800;
+}
+/* Cairo is wider than the condensed display face the site was drawn for:
+   the largest titles come down a step so they still fit their boxes. */
+html[lang="ar"] .cd-title,
+html[lang="ar"] .pg__title,
+html[lang="ar"] .os__title {
+  font-size: calc(1em * 0.86);
+}
+
+/* ---------- numbers, codes, addresses ----------
+   Model numbers, phone numbers and e-mail addresses read left-to-right even
+   inside an Arabic sentence. */
+html[lang="ar"] .pd-ref,
+html[lang="ar"] .cd-product-kicker,
+html[lang="ar"] .item-card-model,
+html[lang="ar"] a[href^="tel:"],
+html[lang="ar"] a[href^="mailto:"],
+html[lang="ar"] input[type="email"],
+html[lang="ar"] input[type="tel"],
+html[lang="ar"] input[type="url"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[lang="ar"] input[type="email"],
+html[lang="ar"] input[type="tel"],
+html[lang="ar"] input[type="url"] {
+  text-align: right;
+}
+
+/* ---------- rules written left-to-right in page styles ---------- */
+html[lang="ar"] .cd-highlights li {
+  padding: 16px 42px 16px 18px;
+}
+html[lang="ar"] .cd-highlights li::before {
+  left: auto;
+  right: 14px;
+}
+html[lang="ar"] .cd-request-list li {
+  padding-inline-start: 18px;
+}
+
+/* the language toggle's English label keeps the Latin face on Arabic pages */
+.lang-toggle__opt[lang="en"] {
+  font-family: 'Rajdhani', sans-serif !important;
+  letter-spacing: .1em !important;
+}

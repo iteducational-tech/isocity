@@ -1,0 +1,26 @@
+<?php
+// en: countries
+return [
+    'countries.jo' => 'Jordan',
+    'countries.sa' => 'Saudi Arabia',
+    'countries.ae' => 'United Arab Emirates',
+    'countries.qa' => 'Qatar',
+    'countries.bh' => 'Bahrain',
+    'countries.kw' => 'Kuwait',
+    'countries.om' => 'Oman',
+    'countries.eg' => 'Egypt',
+    'countries.iq' => 'Iraq',
+    'countries.lb' => 'Lebanon',
+    'countries.ps' => 'Palestine',
+    'countries.sy' => 'Syria',
+    'countries.ye' => 'Yemen',
+    'countries.ly' => 'Libya',
+    'countries.tn' => 'Tunisia',
+    'countries.dz' => 'Algeria',
+    'countries.ma' => 'Morocco',
+    'countries.sd' => 'Sudan',
+    'countries.tr' => 'Turkey',
+    'countries.us' => 'United States',
+    'countries.gb' => 'United Kingdom',
+    'countries.other' => 'Other country',
+];

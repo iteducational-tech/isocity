@@ -1,0 +1,27 @@
+<?php
+// en: edukits
+return [
+    'edukits.specs_1_label' => 'Fundamental Box',
+    'edukits.specs_1_value' => 'BBC Micro:bit V2, 20+ guided projects, block coding and MicroPython, ages 8+.',
+    'edukits.specs_2_label' => 'Advanced Box',
+    'edukits.specs_2_value' => 'Arduino Uno R4 with sensors, an IoT Wi-Fi module, and an AI vision camera, 40+ projects, ages 12+.',
+    'edukits.specs_3_value' => 'ESP32 with an AI module, Arabic voice commands, face detection, a 30-lesson curriculum, ages 14+.',
+    'edukits.specs_4_label' => 'Teacher Support',
+    'edukits.specs_4_value' => 'Lesson plans, an online teacher portal, and cloud dashboards for IoT experiments.',
+    'edukits.highlights_1' => 'Ages 8+, 12+, and 14+: one kit for each stage, with 20 to 40 guided experiments each.',
+    'edukits.highlights_2' => 'Block coding, MicroPython, C/C++, and Python, with Arabic-first manuals and teacher material.',
+    'edukits.highlights_3' => 'Built for classroom STEM clubs and secondary-school STEM labs.',
+    'edukits.request_points_1' => 'Ask for a single kit type or a staged set across grades.',
+    'edukits.request_points_2' => 'Share student numbers, lab equipment, and training needs for teachers.',
+    'edukits.request_points_3' => 'Receive a tailored proposal instead of a direct purchase checkout.',
+    'edukits.page_title' => 'Education Products - ISO CITY',
+    'edukits.eyebrow' => 'STEM Learning Kits',
+    'edukits.title' => 'ISO CITY Education Products',
+    'edukits.summary' => 'Hands-on kits for coding, electronics, IoT, and AI, from a first block of code to a working smart home.',
+    'edukits.info_title' => 'Three kits that take a student from first block code to a working smart home.',
+    'edukits.description' => 'The education line is built for classrooms and STEM labs: a Micro:bit box for first steps in block coding, an Arduino box with real sensors, an IoT module, and an AI vision camera for secondary school, and an AIoT kit where students build a miniature smart home with Arabic voice commands. Each kit ships with guided experiments and a full colour Arabic and English manual.',
+    'edukits.specs_title' => 'Education Kits Overview',
+    'edukits.specs_intro' => 'What the three kits cover, from the first lesson to a full AIoT project.',
+    'edukits.request_title' => 'Request the Education Kits',
+    'edukits.request_intro' => 'Tell us the grades, class sizes, and lab setup you have in mind and we will propose the right mix of kits.',
+];

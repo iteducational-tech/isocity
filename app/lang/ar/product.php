@@ -1,0 +1,28 @@
+<?php
+// ar: product
+return [
+    'product.products' => 'المنتجات',
+    'product.reference' => 'المرجع:',
+    'product.request_this_product' => 'اطلب هذا المنتج',
+    'product.request_product' => 'طلب المنتج',
+    'product.request' => 'طلب',
+    'product.use_this_form_to_ask_for' => 'استخدم هذا النموذج للاستفسار عن السعر أو التوفر أو تفاصيل النشر، أو لطلب عرض سعر مخصص لهذا المنتج. هذا مسار استفسار فقط وليس عملية شراء إلكترونية.',
+    'product.share_the_quantity_and_use_case' => 'حدد الكمية وحالة الاستخدام ليتمكن الفريق من إعداد الرد المناسب.',
+    'product.request_school_enterprise_or_project_spe' => 'اطلب تفاصيل التكوين الخاصة بالمدارس أو الشركات أو المشاريع.',
+    'product.receive_follow_up_from_the_sales' => 'ستتلقى متابعة من فريق المبيعات أو الحلول بدلاً من مسار الشراء الإلكتروني.',
+    'product.product_request_form' => 'نموذج طلب المنتج',
+    'product.tell_us_what_you_need_and' => 'أخبرنا بما تحتاجه وسنتواصل معك بالخطوة التالية المناسبة.',
+    'product.your_request_for' => 'تم استلام طلبك بخصوص',
+    'product.has_been_received_our_team_will' => 'بنجاح. سيتواصل فريقنا معك قريباً.',
+    'product.organization' => 'الجهة / المؤسسة',
+    'product.company_or_institution' => 'اسم الشركة أو المؤسسة',
+    'product.requested_quantity' => 'الكمية المطلوبة',
+    'product.product_reference' => 'مرجع المنتج',
+    'product.request_details' => 'تفاصيل الطلب *',
+    'product.tell_us_about_your_use_case' => 'أخبرنا عن حالة الاستخدام أو الجدول الزمني أو أي تكوين مطلوب.',
+    'product.send_product_request' => 'إرسال طلب المنتج',
+    'product.you_may_also_like' => 'قد يعجبك أيضاً',
+    'product.image_view' => 'صورة {n}',
+    'product.featured' => 'مميز',
+    'product.preliminary_note' => 'ورقة مواصفات أولية. تُؤكَّد التهيئة النهائية في عرض السعر المقدَّم لك.',
+];

@@ -1,0 +1,27 @@
+<?php
+// ar: common
+return [
+    'common.err_full_name' => 'الاسم الكامل مطلوب.',
+    'common.err_email' => 'يلزم إدخال بريد إلكتروني صحيح.',
+    'common.err_message' => 'يرجى إضافة تفاصيل طلبك.',
+    'common.err_quantity' => 'يجب أن تكون الكمية المطلوبة رقماً موجباً.',
+    'common.qa' => 'الجودة',
+    'common.managed_by_mena_qual' => 'بإدارة MENA QUAL',
+    'common.err_save' => 'تعذّر حفظ طلبك الآن. يرجى المحاولة مرة أخرى.',
+    'common.err_organization' => 'اسم الجهة مطلوب.',
+    'common.err_country' => 'يرجى اختيار الدولة.',
+    'common.err_sector' => 'يرجى اختيار القطاع محل الاهتمام.',
+    'common.err_details' => 'يرجى وصف مشروعك باختصار.',
+    'common.err_subject' => 'يرجى اختيار الموضوع.',
+    'common.err_message_text' => 'يرجى كتابة رسالتك.',
+    'common.err_phone' => 'يرجى إدخال رقم هاتف صحيح.',
+    'common.err_resubmit' => 'يرجى مراجعة النموذج وإرساله مرة أخرى.',
+    'common.err_network' => 'خطأ في الاتصال. يرجى المحاولة مرة أخرى.',
+    'common.err_generic' => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.',
+    'common.form_errors_title' => 'يرجى تصحيح ما يلي:',
+    'common.optional' => '(اختياري)',
+    'common.sending' => 'جارٍ الإرسال…',
+    'common.reference' => 'الرقم المرجعي',
+    'common.consent_note' => 'بإرسال هذا النموذج توافق على أن تتواصل معك ISO CITY بخصوص طلبك. راجع <a href="privacy.php">سياسة الخصوصية</a>.',
+    'common.months' => 'كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول|تشرين الأول|تشرين الثاني|كانون الأول',
+];

@@ -1,0 +1,28 @@
+<?php
+// en: tablets
+return [
+    'tablets.specs_1_label' => 'Display Range',
+    'tablets.specs_1_value' => 'Education-focused tablet sizes suitable for classroom and individual learning use.',
+    'tablets.specs_2_label' => 'Deployment Model',
+    'tablets.specs_2_value' => 'Supports bulk rollout, managed configuration, and institution-aligned provisioning.',
+    'tablets.specs_3_label' => 'Use Cases',
+    'tablets.specs_3_value' => 'Student learning, teacher workflows, digital content delivery, and supervised environments.',
+    'tablets.specs_4_label' => 'Build Direction',
+    'tablets.specs_4_value' => 'Configured around durability, portability, and long-session usage in real academic settings.',
+    'tablets.highlights_1' => 'Available for student fleets, teacher devices, and institution-managed rollouts.',
+    'tablets.highlights_2' => 'Designed for Arabic-first education workflows and local deployment requirements.',
+    'tablets.highlights_3' => 'Suitable for curriculum delivery, controlled app environments, and classroom supervision.',
+    'tablets.request_points_1' => 'Ask for quantities, deployment staging, and supported classroom scenarios.',
+    'tablets.request_points_2' => 'Request the right fit for schools, universities, labs, or institutional programs.',
+    'tablets.request_points_3' => 'Receive a tailored response instead of a direct purchase checkout.',
+    'tablets.page_title' => 'Tablets - ISO CITY',
+    'tablets.eyebrow' => 'Education and Institutional Devices',
+    'tablets.title' => 'ISO CITY Tablets',
+    'tablets.summary' => 'A Jordan-built tablet line for classrooms, training environments, and managed institutional rollouts across the MENA region.',
+    'tablets.info_title' => 'Purpose-built tablets for education, field use, and controlled deployments.',
+    'tablets.description' => 'The ISO CITY tablet line is designed for learning environments and institutional operations that need durable hardware, clean deployment workflows, and reliable day-to-day performance. The range covers classroom tablets, managed learning devices, and rugged use cases with local support and deployment readiness.',
+    'tablets.specs_title' => 'Tablet Line Capabilities',
+    'tablets.specs_intro' => 'The line is structured to support real classroom and institutional deployment scenarios rather than consumer-only use.',
+    'tablets.request_title' => 'Request the Tablets Line',
+    'tablets.request_intro' => 'Use this form to request the tablets range for a school, institution, or project deployment.',
+];

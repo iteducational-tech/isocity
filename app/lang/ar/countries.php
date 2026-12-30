@@ -1,0 +1,26 @@
+<?php
+// ar: countries
+return [
+    'countries.jo' => 'الأردن',
+    'countries.sa' => 'السعودية',
+    'countries.ae' => 'الإمارات العربية المتحدة',
+    'countries.qa' => 'قطر',
+    'countries.bh' => 'البحرين',
+    'countries.kw' => 'الكويت',
+    'countries.om' => 'عُمان',
+    'countries.eg' => 'مصر',
+    'countries.iq' => 'العراق',
+    'countries.lb' => 'لبنان',
+    'countries.ps' => 'فلسطين',
+    'countries.sy' => 'سوريا',
+    'countries.ye' => 'اليمن',
+    'countries.ly' => 'ليبيا',
+    'countries.tn' => 'تونس',
+    'countries.dz' => 'الجزائر',
+    'countries.ma' => 'المغرب',
+    'countries.sd' => 'السودان',
+    'countries.tr' => 'تركيا',
+    'countries.us' => 'الولايات المتحدة',
+    'countries.gb' => 'المملكة المتحدة',
+    'countries.other' => 'دولة أخرى',
+];

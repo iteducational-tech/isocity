@@ -1,0 +1,28 @@
+<?php
+// en: minipcs
+return [
+    'minipcs.specs_1_label' => 'Deployment Footprint',
+    'minipcs.specs_1_value' => 'Compact hardware footprint suitable for desks, mounts, and counter environments.',
+    'minipcs.specs_2_label' => 'Typical Use Cases',
+    'minipcs.specs_2_value' => 'Computer labs, admin desks, kiosks, learning stations, and digital counters.',
+    'minipcs.specs_3_label' => 'Operational Advantage',
+    'minipcs.specs_3_value' => 'Simpler space management and cleaner installations compared with traditional desktops.',
+    'minipcs.specs_4_label' => 'Support Model',
+    'minipcs.specs_4_value' => 'Appropriate for structured rollout and repeatable institutional installations.',
+    'minipcs.highlights_1' => 'Optimized for desks, counters, labs, and structured workstation setups.',
+    'minipcs.highlights_2' => 'Designed for compact deployment, easier mounting, and cleaner cable management.',
+    'minipcs.highlights_3' => 'Relevant for education labs, administrative stations, and embedded operational use.',
+    'minipcs.request_points_1' => 'Describe the number of stations, counters, or desks to be equipped.',
+    'minipcs.request_points_2' => 'Tell us whether the deployment is for labs, kiosks, admin users, or shared spaces.',
+    'minipcs.request_points_3' => 'Receive a recommendation that fits footprint and use-case constraints.',
+    'minipcs.page_title' => 'AI work station - ISO CITY',
+    'minipcs.eyebrow' => 'Compact Infrastructure Devices',
+    'minipcs.title' => 'ISO CITY AI work station',
+    'minipcs.summary' => 'Compact computing systems for labs, digital classrooms, kiosks, managed desks, and space-sensitive deployments.',
+    'minipcs.info_title' => 'Compact systems for clean deployments where space, control, and reliability matter.',
+    'minipcs.description' => 'The ISO CITY mini PC line is positioned for environments that need small-footprint computing without turning to oversized desktop hardware. It works well for training labs, fixed desks, kiosks, admin counters, classroom stations, and installations where clean mounting and simple management are important.',
+    'minipcs.specs_title' => 'Mini PC Line Positioning',
+    'minipcs.specs_intro' => 'The line is suited to institutions that want fixed-location computing with a reduced hardware footprint.',
+    'minipcs.request_title' => 'Request the AI work station Line',
+    'minipcs.request_intro' => 'Use this form when you need compact systems for labs, desks, or fixed installations.',
+];

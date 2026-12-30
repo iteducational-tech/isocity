@@ -1,0 +1,25 @@
+<?php
+// ar: inquiry
+return [
+    'inquiry.page_title' => 'استفسار عام — ISO CITY',
+    'inquiry.track_1' => '<span class="gi-pill-dot"></span> المسار 1',
+    'inquiry.general_inquiry' => 'استفسار <em>عام</em>',
+    'inquiry.have_a_question_about_our_products' => 'هل لديك سؤال عن منتجاتنا أو الأسعار أو التوفر؟ أرسل لنا رسالة وسنرد عليك خلال <strong style="color:#60a5fa;">يوم عمل واحد</strong>.',
+    'inquiry.what_to_expect' => 'ماذا تتوقع',
+    'inquiry.response_within_1_business_day' => 'رد خلال يوم عمل واحد',
+    'inquiry.product_info_pricing_specs' => 'معلومات المنتجات والأسعار والمواصفات',
+    'inquiry.no_commitment_required' => 'دون أي التزام',
+    'inquiry.fill_in_the_details_below_and' => 'املأ البيانات أدناه وسيتواصل معك فريقنا قريباً.',
+    'inquiry.product_information' => 'معلومات عن المنتجات',
+    'inquiry.pricing_availability' => 'الأسعار والتوفر',
+    'inquiry.technical_specifications' => 'المواصفات التقنية',
+    'inquiry.tell_us_what_you_d_like' => 'أخبرنا بما تود معرفته...',
+    'inquiry.send_inquiry' => 'إرسال الاستفسار',
+    'inquiry.meta_description' => 'اسأل ISO CITY عن المنتجات والأسعار والتوفر والمواصفات الفنية، وسيرد عليك فريقنا خلال يوم عمل واحد.',
+    'inquiry.general_question' => 'سؤال عام',
+    'inquiry.media_inquiry' => 'استفسار إعلامي',
+    'inquiry.confirmation_on_screen' => 'تأكيد فوري على الشاشة مع رقم مرجعي',
+    'inquiry.success_title' => 'تم استلام رسالتك',
+    'inquiry.success_text' => 'سيرد عليك فريقنا خلال يوم عمل واحد. احتفظ بالرقم المرجعي لأي متابعة.',
+    'inquiry.success_again' => 'إرسال رسالة أخرى',
+];

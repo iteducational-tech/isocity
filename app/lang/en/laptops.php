@@ -1,0 +1,28 @@
+<?php
+// en: laptops
+return [
+    'laptops.specs_1_label' => 'Target Environments',
+    'laptops.specs_1_value' => 'Schools, training centers, administrative teams, and business users.',
+    'laptops.specs_2_label' => 'Form Factor',
+    'laptops.specs_2_value' => 'Portable systems suited for desk use, classroom movement, and mobile work scenarios.',
+    'laptops.specs_3_label' => 'Deployment Support',
+    'laptops.specs_3_value' => 'Prepared for organized batch provisioning, managed handover, and institutional use.',
+    'laptops.specs_4_label' => 'Operational Fit',
+    'laptops.specs_4_value' => 'Balanced for productivity, classroom tasks, and day-to-day office workflows.',
+    'laptops.highlights_1' => 'Suitable for school programs, staff fleets, office work, and managed deployments.',
+    'laptops.highlights_2' => 'Built around practical institutional usage rather than one-off retail positioning.',
+    'laptops.highlights_3' => 'Covers standard productivity, classroom use, and deployment-oriented configuration needs.',
+    'laptops.request_points_1' => 'Share your required quantities and intended environment.',
+    'laptops.request_points_2' => 'Ask for a learning, staff, or enterprise-aligned laptop recommendation.',
+    'laptops.request_points_3' => 'Receive a structured response with the right deployment direction.',
+    'laptops.page_title' => 'Laptops - ISO CITY',
+    'laptops.eyebrow' => 'Portable Computing Range',
+    'laptops.title' => 'ISO CITY Laptops & Chromebook',
+    'laptops.summary' => 'Locally positioned laptop configurations for education, staff productivity, training labs, and enterprise field deployment.',
+    'laptops.info_title' => 'A focused laptop range for institutional productivity and learning environments.',
+    'laptops.description' => 'ISO CITY laptops are planned around the needs of schools, staff teams, learning labs, and operational teams that need dependable portable computing. The line balances mobility, maintainability, and deployment practicality with local support and a clear institutional positioning.',
+    'laptops.specs_title' => 'Laptop Line Focus',
+    'laptops.specs_intro' => 'This range is intended for operational rollouts where serviceability, consistency, and fit-for-purpose deployment matter.',
+    'laptops.request_title' => 'Request the Laptops Line',
+    'laptops.request_intro' => 'Submit your laptop requirement for classroom, staff, or business rollout planning.',
+];
